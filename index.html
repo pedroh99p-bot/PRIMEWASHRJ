@@ -53,6 +53,7 @@
                         'marquee-slow': 'marquee 40s linear infinite',
                         'marquee-cards': 'marquee 40s linear infinite',
                         'float': 'float 6s ease-in-out infinite',
+                        'text-glow': 'textGlow 3s ease-in-out infinite',
                     },
                     keyframes: {
                         load: {
@@ -78,6 +79,10 @@
                         float: {
                             '0%, 100%': { transform: 'translateY(0)' },
                             '50%': { transform: 'translateY(-15px)' }
+                        },
+                        textGlow: {
+                            '0%, 100%': { filter: 'drop-shadow(0 0 8px rgba(0, 208, 255, 0.4))' },
+                            '50%': { filter: 'drop-shadow(0 0 20px rgba(0, 208, 255, 0.8))' },
                         }
                     }
                 }
@@ -116,7 +121,7 @@
         ::-webkit-scrollbar-thumb { background: #212738; border-radius: 3px; }
         ::-webkit-scrollbar-thumb:hover { background: #00d0ff; }
 
-        /* Hide Scrollbar for Carousels */
+        /* Hide Scrollbar for Horizontal Swipe Containers */
         .hide-scrollbar::-webkit-scrollbar { display: none; }
         .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
@@ -195,7 +200,7 @@
         <!-- Logo Grande sem bordas/fundo -->
         <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774999103/PRIME_Wash_RJ_-_Mockup_130326_3_1_glfdj2.png" alt="Prime Wash Logo" class="w-48 md:w-64 object-contain mb-8 animate-pulse">
         
-        <p class="font-space text-xs text-gray-400 uppercase tracking-[0.4em] mb-10 text-center">Iniciando Experiência <br><span class="text-tech-cyan">Engenharia Estética</span></p>
+        <p class="font-space text-xs text-gray-400 uppercase tracking-[0.4em] mb-10 text-center">Iniciando Experiência <br><span class="text-tech-cyan animate-text-glow">Engenharia Estética</span></p>
         
         <!-- Barra de Carregamento Fina -->
         <div class="w-64 h-[2px] bg-ink-800 overflow-hidden">
@@ -246,15 +251,16 @@
     <nav class="sticky w-full z-50 top-0 border-b border-ink-800/80 bg-ink-900/90 backdrop-blur-lg">
         <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
             <div class="flex items-center">
-                <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774996681/PRIME_Wash_RJ_-_Mockup_130326_2_1_z4scia.png" alt="Prime Wash RJ" class="h-6 md:h-7 object-contain">
+                <!-- Logo Diminuída pela metade no mobile -->
+                <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774996681/PRIME_Wash_RJ_-_Mockup_130326_2_1_z4scia.png" alt="Prime Wash RJ" class="h-3.5 md:h-7 object-contain">
             </div>
             
             <div class="flex items-center gap-4">
                 <!-- CTA Sólido Padrão -->
-                <button onclick="openWAGeneral()" class="animate-pulse-glow-cyan bg-tech-cyan text-ink-950 px-8 py-2.5 rounded-full font-space text-xs tracking-widest font-bold transition-all hover:bg-blue-400">
+                <button onclick="openWAGeneral()" class="animate-pulse-glow-cyan bg-tech-cyan text-ink-950 px-6 md:px-8 py-2 md:py-2.5 rounded-full font-space text-[10px] md:text-xs tracking-widest font-bold transition-all hover:bg-blue-400">
                     AGENDAR
                 </button>
-                <button onclick="toggleMenu()" class="text-white hover:text-tech-cyan text-3xl transition-colors ml-2">
+                <button onclick="toggleMenu()" class="text-white hover:text-tech-cyan text-2xl md:text-3xl transition-colors ml-2">
                     <i class="ph ph-list"></i>
                 </button>
             </div>
@@ -263,37 +269,38 @@
 
     <!-- Hero Section -->
     <header class="relative pt-24 pb-32 lg:pt-36 lg:pb-40 bg-carbon overflow-hidden">
-        <!-- Logo Quadrada Watermark Centralizada (Abaixo da escrita) -->
+        <!-- Logo Quadrada Watermark Otimizada (Mais visível e pulsante) -->
         <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-0">
-            <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774996681/Captura_de_tela_2026-03-31_193605_zhj8jy.png" class="w-[500px] md:w-[600px] opacity-10 object-contain" alt="Watermark">
+            <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774996681/Captura_de_tela_2026-03-31_193605_zhj8jy.png" class="w-[300px] md:w-[600px] opacity-[0.25] object-contain animate-pulse drop-shadow-[0_0_20px_rgba(0,208,255,0.4)] mix-blend-screen" alt="Watermark">
         </div>
         
         <div class="max-w-7xl mx-auto px-6 relative z-10 text-center">
-            <div class="reveal inline-flex items-center gap-2 border border-tech-cyan/30 bg-tech-cyan/5 text-tech-cyan font-space text-xs px-4 py-2 rounded-full mb-8 uppercase tracking-[0.2em]">
+            <div class="reveal inline-flex items-center gap-2 border border-tech-cyan/30 bg-tech-cyan/5 text-tech-cyan font-space text-xs px-4 py-2 rounded-full mb-8 uppercase tracking-[0.2em] shadow-[0_0_15px_rgba(0,208,255,0.15)]">
                 <span class="w-2 h-2 rounded-full bg-tech-cyan animate-pulse"></span>
                 Serviço de Detalhamento Mobile
             </div>
             
             <h1 class="reveal delay-100 font-bebas text-5xl md:text-7xl lg:text-8xl tracking-tight leading-[0.9] mb-6 text-white drop-shadow-2xl">
                 O ÁPICE DA PRESERVAÇÃO AUTOMOTIVA <br class="hidden md:block"> 
-                <span class="text-transparent bg-clip-text bg-gradient-to-r from-tech-cyan to-blue-400">NO CONFORTO DO SEU ENDEREÇO.</span>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-tech-cyan to-blue-400 animate-text-glow">NO CONFORTO DO SEU ENDEREÇO.</span>
             </h1>
             
-            <p class="reveal delay-200 text-gray-400 text-lg md:text-xl max-w-3xl mx-auto mb-12 font-light leading-relaxed">
+            <p class="reveal delay-200 text-gray-300 text-base md:text-xl max-w-3xl mx-auto mb-12 font-light leading-relaxed drop-shadow-md">
                 Transformamos sua garagem em um atelier técnico de detalhamento. Sem deslocamentos. Sem esperas. Apenas resultados de nível internacional.
             </p>
 
             <!-- CTA Sólido -->
-            <a href="#diagnostico" class="animate-pulse-glow-white reveal delay-300 inline-flex bg-white text-ink-950 px-10 py-5 rounded-full font-space font-bold tracking-[0.2em] text-sm hover:bg-gray-200 transition-colors items-center justify-center gap-3">
+            <a href="#diagnostico" class="animate-pulse-glow-white reveal delay-300 inline-flex bg-white text-ink-950 px-8 py-4 md:px-10 md:py-5 rounded-full font-space font-bold tracking-[0.2em] text-xs md:text-sm hover:bg-gray-200 transition-colors items-center justify-center gap-3">
                 INICIAR DIAGNÓSTICO <i class="ph-bold ph-arrow-down-right text-lg"></i>
             </a>
         </div>
 
-        <!-- Tech Divider SVG at Bottom -->
+        <!-- Divisor Geométrico 1 (Hero -> O Atelier) -->
         <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none z-10">
-            <svg class="relative block w-full h-12" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
-                <path d="M1200 120L0 120 0 0 1200 120z" class="fill-ink-950"></path>
-                <path d="M1200 120L0 120 0 118 1200 118z" class="fill-tech-cyan/50"></path>
+            <svg class="relative block w-full h-12 md:h-20" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" opacity=".25" class="fill-tech-cyan"></path>
+                <path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z" opacity=".5" class="fill-tech-cyan"></path>
+                <path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z" class="fill-ink-950"></path>
             </svg>
         </div>
     </header>
@@ -306,7 +313,7 @@
                 <div class="flex items-center gap-4 mb-6">
                     <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774999103/PRIME_Wash_RJ_-_Mockup_130326_3_1_glfdj2.png" class="h-16 object-contain opacity-90 drop-shadow-[0_0_15px_rgba(0,208,255,0.3)]" alt="Logo">
                 </div>
-                <h2 class="font-bebas text-5xl md:text-6xl text-white mb-6">O ATELIER <br><span class="text-tech-cyan">PRIME WASH</span></h2>
+                <h2 class="font-bebas text-5xl md:text-6xl text-white mb-6">O ATELIER <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-tech-cyan to-blue-400 animate-text-glow">PRIME WASH</span></h2>
                 <p class="text-gray-400 text-lg leading-relaxed mb-6">
                     Não somos um simples serviço de limpeza. Somos engenheiros da estética e <strong class="text-white">especialistas em preservação de ativos</strong>.
                 </p>
@@ -325,11 +332,17 @@
                 </div>
             </div>
             
-            <!-- Video Container (4:5 Aspect Ratio) -->
+            <!-- Video Container com Interação de Áudio -->
             <div class="relative reveal delay-100 flex justify-center lg:justify-end">
                 <div class="absolute inset-0 bg-tech-cyan/20 blur-[80px] rounded-full transform scale-90"></div>
-                <div class="relative z-10 rounded-[2.5rem] overflow-hidden border border-ink-700 shadow-[0_0_50px_rgba(0,208,255,0.2)] bg-ink-900 aspect-[4/5] w-full max-w-sm flex items-center justify-center">
-                    <video src="https://res.cloudinary.com/dm9mnc97u/video/upload/v1774997487/WhatsAppVideo2026-03-15at21.39.40-ezgif.com-gif-maker_zogjqv.webm" autoplay loop muted playsinline class="w-full h-full object-cover"></video>
+                <!-- Clicar no video liga/desliga o som -->
+                <div onclick="toggleVideoMute()" class="relative z-10 rounded-[2.5rem] overflow-hidden border border-ink-700 shadow-[0_0_50px_rgba(0,208,255,0.2)] bg-ink-900 aspect-[4/5] w-full max-w-sm flex items-center justify-center cursor-pointer group">
+                    <video id="promoVideo" src="https://res.cloudinary.com/dm9mnc97u/video/upload/v1774997487/WhatsAppVideo2026-03-15at21.39.40-ezgif.com-gif-maker_zogjqv.webm" autoplay loop muted playsinline class="w-full h-full object-cover"></video>
+                    
+                    <!-- Indicador de som -->
+                    <div class="absolute bottom-4 right-4 bg-ink-950/70 backdrop-blur-sm rounded-full w-10 h-10 flex items-center justify-center border border-ink-700 text-white transition-all group-hover:scale-110 group-hover:bg-tech-cyan group-hover:text-ink-950">
+                        <i id="muteIcon" class="ph-fill ph-speaker-slash text-xl"></i>
+                    </div>
                 </div>
             </div>
         </div>
@@ -364,7 +377,7 @@
             <div class="text-center mb-12 reveal">
                 <!-- Branding in Header -->
                 <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774999103/PRIME_Wash_RJ_-_Mockup_130326_3_1_glfdj2.png" class="h-10 mx-auto mb-4 opacity-50" alt="Logo">
-                <h2 class="font-bebas text-5xl mb-4 text-white">DIAGNÓSTICO TÉCNICO</h2>
+                <h2 class="font-bebas text-5xl mb-4 text-white">DIAGNÓSTICO <span class="text-transparent bg-clip-text bg-gradient-to-r from-tech-cyan to-blue-400 animate-text-glow">TÉCNICO</span></h2>
                 <p class="text-gray-400 font-space text-sm">Responda com emojis para gerarmos o plano de intervenção ideal.</p>
             </div>
 
@@ -411,7 +424,7 @@
                         <button class="q-opt w-full text-left p-5 bg-ink-950 border border-ink-700 rounded-xl hover:border-tech-cyan transition-colors flex justify-between items-center" onclick="nextStep('qStep2', 'qStep3', 'foco', 'Proteção Máxima')">
                             <span class="font-space text-sm text-gray-200"><span class="text-xl mr-2">🛡️</span> Proteção Máxima (Vitrificação)</span>
                         </button>
-                        <button class="q-opt w-full text-left p-5 bg-ink-950 border border-ink-700 rounded-xl hover:border-tech-cyan transition-colors flex justify-between items-center" onclick="nextStep('qStep2', 'qStep3', 'foco', 'Higienização Interna')">
+                        <button id="optCabine" class="q-opt w-full text-left p-5 bg-ink-950 border border-ink-700 rounded-xl hover:border-tech-cyan transition-colors flex justify-between items-center" onclick="nextStep('qStep2', 'qStep3', 'foco', 'Higienização Interna')">
                             <span class="font-space text-sm text-gray-200"><span class="text-xl mr-2">🛋️</span> Interior (Higienização cabine)</span>
                         </button>
                     </div>
@@ -474,30 +487,32 @@
         </div>
     </section>
 
-    <!-- Divider Angled -->
-    <div class="w-full bg-ink-900 leading-none">
+    <!-- Divisor Geométrico 2 (Quiz -> Dores) -->
+    <div class="w-full bg-ink-950 leading-none">
         <svg class="block w-full h-12" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
-            <path d="M1200 0L0 0 0 120 1200 0z" class="fill-ink-950"></path>
+            <path d="M1200 0L0 0 0 120 1200 0z" class="fill-ink-900"></path>
         </svg>
     </div>
 
     <!-- Dor & Solução (3D Flip Cards Coloridos & Click) | Texture: bg-grid -->
+    <!-- MOBILE OTIMIZADO: Rolagem Horizontal Side-by-Side (flex overflow-x-auto) -->
     <section class="py-24 bg-ink-900 bg-grid relative border-b border-ink-800">
         <div class="absolute inset-0 bg-ink-900/80 pointer-events-none"></div>
 
-        <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <div class="max-w-7xl mx-auto relative z-10 px-6">
             <div class="text-center mb-16 reveal">
-                <h2 class="font-bebas text-4xl md:text-6xl mb-4 text-white">POR QUE ESCOLHER A <span class="text-tech-cyan">ENGENHARIA ESTÉTICA?</span></h2>
+                <h2 class="font-bebas text-4xl md:text-6xl mb-4 text-white">POR QUE ESCOLHER A <span class="text-transparent bg-clip-text bg-gradient-to-r from-tech-cyan to-blue-400 animate-text-glow">ENGENHARIA ESTÉTICA?</span></h2>
                 <p class="text-gray-400 font-space text-sm max-w-2xl mx-auto">Elevamos o padrão do mercado resolvendo as 3 maiores dores. <span class="text-tech-cyan font-bold">(Toque nos cards para virar)</span></p>
             </div>
 
-            <div class="grid md:grid-cols-3 gap-8">
+            <!-- Rolagem Horizontal no Mobile, Grid no Desktop -->
+            <div class="flex overflow-x-auto md:grid md:grid-cols-3 gap-6 pb-8 snap-x snap-mandatory hide-scrollbar -mx-6 px-6 md:mx-0 md:px-0">
                 <!-- Flip Card 1 -->
-                <div class="flip-card h-[400px] reveal delay-100" onclick="toggleFlip(event, this)">
+                <div class="flip-card min-w-[85vw] sm:min-w-[320px] md:min-w-0 h-[400px] reveal delay-100 snap-center shrink-0" onclick="toggleFlip(event, this)">
                     <div class="flip-card-inner">
-                        <!-- Front (Dor) - Com Alerta Vermelho -->
+                        <!-- Front (Dor) - Retornou para o Ícone original Vermelho -->
                         <div class="flip-card-front bg-gradient-to-br from-red-950/60 to-ink-950 border border-red-900/50 p-8 flex flex-col items-center justify-center text-center shadow-lg">
-                            <div class="w-20 h-20 bg-red-950/50 text-red-500 rounded-2xl flex items-center justify-center text-4xl mb-6 border border-red-900 shadow-inner">
+                            <div class="w-16 h-16 bg-red-950/50 text-red-500 rounded-2xl flex items-center justify-center text-4xl mb-6 border border-red-900 shadow-inner">
                                 <i class="ph-thin ph-clock-countdown"></i>
                             </div>
                             <h3 class="font-bebas text-3xl text-red-200 mb-4">Falta de Tempo?</h3>
@@ -506,11 +521,11 @@
                                 <i class="ph-bold ph-hand-tap text-lg"></i> TOCAR PARA SOLUÇÃO
                             </div>
                         </div>
-                        <!-- Back (Solução) - Com Marca d'agua quadrada -->
+                        <!-- Back (Solução) - Agora com a logo dentro da moldurinha e texto abaixo -->
                         <div class="flip-card-back bg-ink-800 border-2 border-tech-cyan p-8 flex flex-col items-center justify-center text-center shadow-[0_0_30px_rgba(0,208,255,0.2)] overflow-hidden">
-                            <!-- Logo Watermark -->
-                            <div class="absolute inset-0 flex items-center justify-center opacity-10 pointer-events-none">
-                                <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774996681/Captura_de_tela_2026-03-31_193605_zhj8jy.png" class="w-48 object-contain" alt="">
+                            <!-- Moldura da Logo -->
+                            <div class="w-16 h-16 bg-tech-cyan/10 rounded-2xl flex items-center justify-center mb-6 border border-tech-cyan/30 shadow-[0_0_15px_rgba(0,208,255,0.3)] p-2 relative z-10">
+                                <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774996681/Captura_de_tela_2026-03-31_193605_zhj8jy.png" class="w-full h-full object-contain drop-shadow-[0_0_8px_rgba(0,208,255,0.5)]" alt="Logo">
                             </div>
                             
                             <h3 class="font-bebas text-3xl text-tech-cyan mb-4 relative z-10">Atelier Delivery</h3>
@@ -523,10 +538,10 @@
                 </div>
 
                 <!-- Flip Card 2 -->
-                <div class="flip-card h-[400px] reveal delay-200" onclick="toggleFlip(event, this)">
+                <div class="flip-card min-w-[85vw] sm:min-w-[320px] md:min-w-0 h-[400px] reveal delay-200 snap-center shrink-0" onclick="toggleFlip(event, this)">
                     <div class="flip-card-inner">
                         <div class="flip-card-front bg-gradient-to-br from-red-950/60 to-ink-950 border border-red-900/50 p-8 flex flex-col items-center justify-center text-center shadow-lg">
-                            <div class="w-20 h-20 bg-red-950/50 text-red-500 rounded-2xl flex items-center justify-center text-4xl mb-6 border border-red-900 shadow-inner">
+                            <div class="w-16 h-16 bg-red-950/50 text-red-500 rounded-2xl flex items-center justify-center text-4xl mb-6 border border-red-900 shadow-inner">
                                 <i class="ph-thin ph-warning-circle"></i>
                             </div>
                             <h3 class="font-bebas text-3xl text-red-200 mb-4">Medo de Danos?</h3>
@@ -536,8 +551,8 @@
                             </div>
                         </div>
                         <div class="flip-card-back bg-ink-800 border-2 border-tech-cyan p-8 flex flex-col items-center justify-center text-center shadow-[0_0_30px_rgba(0,208,255,0.2)] overflow-hidden">
-                            <div class="absolute inset-0 flex items-center justify-center opacity-10 pointer-events-none">
-                                <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774996681/Captura_de_tela_2026-03-31_193605_zhj8jy.png" class="w-48 object-contain" alt="">
+                            <div class="w-16 h-16 bg-tech-cyan/10 rounded-2xl flex items-center justify-center mb-6 border border-tech-cyan/30 shadow-[0_0_15px_rgba(0,208,255,0.3)] p-2 relative z-10">
+                                <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774996681/Captura_de_tela_2026-03-31_193605_zhj8jy.png" class="w-full h-full object-contain drop-shadow-[0_0_8px_rgba(0,208,255,0.5)]" alt="Logo">
                             </div>
                             <h3 class="font-bebas text-3xl text-tech-cyan mb-4 relative z-10">Segurança Extrema</h3>
                             <p class="text-white text-sm leading-relaxed mb-8 relative z-10">Técnicos certificados. Utilizamos medição eletrónica de espessura de verniz, técnicas de 2 baldes e toalhas de microfibra premium.</p>
@@ -549,10 +564,10 @@
                 </div>
 
                 <!-- Flip Card 3 -->
-                <div class="flip-card h-[400px] reveal delay-300" onclick="toggleFlip(event, this)">
+                <div class="flip-card min-w-[85vw] sm:min-w-[320px] md:min-w-0 h-[400px] reveal delay-300 snap-center shrink-0" onclick="toggleFlip(event, this)">
                     <div class="flip-card-inner">
                         <div class="flip-card-front bg-gradient-to-br from-red-950/60 to-ink-950 border border-red-900/50 p-8 flex flex-col items-center justify-center text-center shadow-lg">
-                            <div class="w-20 h-20 bg-red-950/50 text-red-500 rounded-2xl flex items-center justify-center text-4xl mb-6 border border-red-900 shadow-inner">
+                            <div class="w-16 h-16 bg-red-950/50 text-red-500 rounded-2xl flex items-center justify-center text-4xl mb-6 border border-red-900 shadow-inner">
                                 <i class="ph-thin ph-trend-down"></i>
                             </div>
                             <h3 class="font-bebas text-3xl text-red-200 mb-4">Resultados Efêmeros?</h3>
@@ -562,8 +577,8 @@
                             </div>
                         </div>
                         <div class="flip-card-back bg-ink-800 border-2 border-tech-cyan p-8 flex flex-col items-center justify-center text-center shadow-[0_0_30px_rgba(0,208,255,0.2)] overflow-hidden">
-                            <div class="absolute inset-0 flex items-center justify-center opacity-10 pointer-events-none">
-                                <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774996681/Captura_de_tela_2026-03-31_193605_zhj8jy.png" class="w-48 object-contain" alt="">
+                            <div class="w-16 h-16 bg-tech-cyan/10 rounded-2xl flex items-center justify-center mb-6 border border-tech-cyan/30 shadow-[0_0_15px_rgba(0,208,255,0.3)] p-2 relative z-10">
+                                <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774996681/Captura_de_tela_2026-03-31_193605_zhj8jy.png" class="w-full h-full object-contain drop-shadow-[0_0_8px_rgba(0,208,255,0.5)]" alt="Logo">
                             </div>
                             <h3 class="font-bebas text-3xl text-tech-cyan mb-4 relative z-10">Preservação Definitiva</h3>
                             <p class="text-white text-sm leading-relaxed mb-8 relative z-10">Aplicação de selantes e vitrificadores 9H reais, que criam um escudo cerâmico protegendo a pintura e garantindo brilho por anos.</p>
@@ -578,7 +593,7 @@
     </section>
 
     <!-- ROLLER 2: Divisor de Autoridade -->
-    <div class="bg-ink-950 flex overflow-hidden whitespace-nowrap py-6 border-b border-ink-800 relative">
+    <div class="bg-ink-950 flex overflow-hidden whitespace-nowrap py-6 border-b border-ink-800 relative z-20">
         <div class="animate-marquee-fast flex min-w-full shrink-0 items-center justify-around gap-12 px-6 font-bebas text-5xl md:text-6xl tracking-widest">
             <span class="text-white">ENGENHARIA ESTÉTICA</span>
             <span class="text-stroke">PROTEÇÃO CERÂMICA 9H</span>
@@ -593,17 +608,27 @@
         </div>
     </div>
 
+    <!-- Divisor Geométrico 3 (Cards -> Protocolos) -->
+    <div class="w-full bg-ink-950 leading-none">
+        <svg class="block w-full h-8 md:h-12" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <path d="M1200 120L0 120 0 0 1200 120z" class="fill-ink-900 opacity-20"></path>
+            <path d="M1200 120L0 120 0 118 1200 118z" class="fill-tech-cyan/30"></path>
+        </svg>
+    </div>
+
     <!-- Tier Packages Section (Protocolos) | Texture: bg-carbon -->
-    <section id="protocolos" class="pt-24 bg-ink-950 bg-carbon relative">
+    <!-- MOBILE OTIMIZADO: Rolagem Horizontal Side-by-Side (flex overflow-x-auto) -->
+    <section id="protocolos" class="pt-20 bg-ink-950 bg-carbon relative">
         <div class="max-w-7xl mx-auto px-6">
             <div class="mb-12 text-center reveal">
-                <h2 class="font-bebas text-5xl text-white mb-2">PROTOCOLOS TÉCNICOS</h2>
+                <h2 class="font-bebas text-5xl text-white mb-2">PROTOCOLOS <span class="text-transparent bg-clip-text bg-gradient-to-r from-tech-cyan to-blue-400 animate-text-glow">TÉCNICOS</span></h2>
                 <p class="text-gray-400 font-space text-sm">Adicione o nível de intervenção adequado ao veículo.</p>
             </div>
 
-            <div class="grid lg:grid-cols-3 gap-6">
+            <!-- Rolagem Horizontal no Mobile, Grid no Desktop -->
+            <div class="flex overflow-x-auto lg:grid lg:grid-cols-3 gap-6 pb-8 snap-x snap-mandatory hide-scrollbar -mx-6 px-6 lg:mx-0 lg:px-0">
                 <!-- Prata -->
-                <div id="tier-prata" class="tier-card reveal delay-100 bg-ink-900 border border-ink-700 rounded-3xl p-8 flex flex-col transition-all duration-300 relative overflow-hidden group">
+                <div id="tier-prata" class="tier-card min-w-[85vw] sm:min-w-[360px] lg:min-w-0 snap-center shrink-0 reveal delay-100 bg-ink-900 border border-ink-700 rounded-3xl p-8 flex flex-col transition-all duration-300 relative overflow-hidden group">
                     <div class="absolute top-0 right-0 w-32 h-32 bg-tier-silver/10 rounded-full blur-3xl group-hover:bg-tier-silver/20 transition-all pointer-events-none"></div>
                     <div class="text-tier-silver font-space text-xs font-bold tracking-widest mb-4 flex items-center gap-2">
                         <i class="ph-fill ph-medal text-lg"></i> PROTOCOLO PRATA
@@ -622,7 +647,7 @@
                 </div>
 
                 <!-- Ouro -->
-                <div id="tier-ouro" class="tier-card reveal delay-200 bg-ink-900 border border-ink-700 rounded-3xl p-8 flex flex-col transition-all duration-300 relative overflow-hidden group">
+                <div id="tier-ouro" class="tier-card min-w-[85vw] sm:min-w-[360px] lg:min-w-0 snap-center shrink-0 reveal delay-200 bg-ink-900 border border-ink-700 rounded-3xl p-8 flex flex-col transition-all duration-300 relative overflow-hidden group">
                     <div class="absolute top-0 right-0 w-32 h-32 bg-tier-gold/10 rounded-full blur-3xl group-hover:bg-tier-gold/20 transition-all pointer-events-none"></div>
                     <div class="text-tier-gold font-space text-xs font-bold tracking-widest mb-4 flex items-center gap-2">
                         <i class="ph-fill ph-medal text-lg"></i> PROTOCOLO OURO
@@ -641,7 +666,7 @@
                 </div>
 
                 <!-- Diamante -->
-                <div id="tier-diamante" class="tier-card reveal delay-300 bg-ink-900 border border-ink-700 rounded-3xl p-8 flex flex-col transition-all duration-300 relative overflow-hidden group">
+                <div id="tier-diamante" class="tier-card min-w-[85vw] sm:min-w-[360px] lg:min-w-0 snap-center shrink-0 reveal delay-300 bg-ink-900 border border-ink-700 rounded-3xl p-8 flex flex-col transition-all duration-300 relative overflow-hidden group">
                     <div class="absolute top-0 right-0 w-32 h-32 bg-tier-diamond/10 rounded-full blur-3xl group-hover:bg-tier-diamond/20 transition-all pointer-events-none"></div>
                     <div class="text-tier-diamond font-space text-xs font-bold tracking-widest mb-4 flex items-center gap-2">
                         <i class="ph-fill ph-sketch-logo text-lg"></i> PROTOCOLO DIAMANTE
@@ -663,39 +688,39 @@
     </section>
 
     <!-- Instrução de Ação Separadora -->
-    <div class="w-full text-center py-16 bg-ink-950 bg-carbon">
-        <div class="inline-flex items-center gap-2 animate-pulse-glow-cyan bg-tech-cyan/10 border border-tech-cyan text-tech-cyan px-8 py-3 rounded-full text-xs font-space tracking-[0.2em] shadow-[0_0_20px_rgba(0,208,255,0.2)]">
-            <i class="ph-bold ph-hand-tap text-xl"></i> SELECIONE AS OPÇÕES ACIMA OU ABAIXO PARA ACIONAR O ORÇAMENTO
+    <div class="w-full text-center py-12 md:py-16 bg-ink-950 bg-carbon">
+        <div class="inline-flex items-center gap-2 animate-pulse-glow-cyan bg-tech-cyan/10 border border-tech-cyan text-tech-cyan px-6 md:px-8 py-3 rounded-full text-[10px] md:text-xs font-space tracking-[0.2em] shadow-[0_0_20px_rgba(0,208,255,0.2)] text-center">
+            <i class="ph-bold ph-hand-tap text-lg md:text-xl"></i> <span>SELECIONE AS OPÇÕES ACIMA OU ABAIXO PARA ACIONAR O ORÇAMENTO</span>
         </div>
     </div>
 
     <!-- Upsell / Especificidades | Texture: bg-dots -->
-    <section id="especificidades" class="pb-24 pt-8 bg-ink-950 bg-dots relative border-b border-ink-800 overflow-hidden">
+    <section id="especificidades" class="pb-24 pt-4 bg-ink-950 bg-dots relative border-b border-ink-800 overflow-hidden">
         <div class="max-w-5xl mx-auto px-6 text-center reveal relative z-10">
-            <h2 class="font-bebas text-4xl mb-4 text-white">ESPECIFICIDADES (A LA CARTE)</h2>
+            <h2 class="font-bebas text-4xl mb-4 text-white">ESPECIFICIDADES <span class="text-transparent bg-clip-text bg-gradient-to-r from-tech-cyan to-blue-400 animate-text-glow">(A LA CARTE)</span></h2>
             <p class="text-gray-400 font-space text-sm mb-12">Adicione correções pontuais e tratamentos específicos avulsos.</p>
             
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
                 <!-- Ícones com cores vibrantes -->
-                <button onclick="toggleAddon(this, 'Cristalização de Vidros')" class="addon-pill p-6 border border-ink-700 rounded-3xl bg-ink-900 text-center hover:bg-ink-800 group relative overflow-hidden shadow-lg hover:shadow-[0_0_20px_rgba(0,208,255,0.3)]">
-                    <i class="ph-thin ph-drop text-5xl mb-4 text-blue-400 group-hover:text-tech-cyan transition-colors mx-auto block"></i>
-                    <span class="font-space text-sm font-bold text-white group-hover:text-tech-cyan transition-colors">Vidros</span>
-                    <span class="block text-[10px] text-gray-500 mt-2 uppercase tracking-widest">Repelência</span>
+                <button onclick="toggleAddon(this, 'Cristalização de Vidros')" class="addon-pill p-4 md:p-6 border border-ink-700 rounded-2xl md:rounded-3xl bg-ink-900 text-center hover:bg-ink-800 group relative overflow-hidden shadow-lg hover:shadow-[0_0_20px_rgba(0,208,255,0.3)]">
+                    <i class="ph-thin ph-drop text-4xl md:text-5xl mb-3 md:mb-4 text-blue-400 group-hover:text-tech-cyan transition-colors mx-auto block"></i>
+                    <span class="font-space text-xs md:text-sm font-bold text-white group-hover:text-tech-cyan transition-colors">Vidros</span>
+                    <span class="block text-[9px] md:text-[10px] text-gray-500 mt-2 uppercase tracking-widest">Repelência</span>
                 </button>
-                <button onclick="toggleAddon(this, 'Proteção Cerâmica de Rodas')" class="addon-pill p-6 border border-ink-700 rounded-3xl bg-ink-900 text-center hover:bg-ink-800 group relative overflow-hidden shadow-lg hover:shadow-[0_0_20px_rgba(234,179,8,0.3)]">
-                    <i class="ph-thin ph-steering-wheel text-5xl mb-4 text-yellow-400 group-hover:text-yellow-300 transition-colors mx-auto block"></i>
-                    <span class="font-space text-sm font-bold text-white group-hover:text-yellow-400 transition-colors">Rodas</span>
-                    <span class="block text-[10px] text-gray-500 mt-2 uppercase tracking-widest">Proteção 9H</span>
+                <button onclick="toggleAddon(this, 'Proteção Cerâmica de Rodas')" class="addon-pill p-4 md:p-6 border border-ink-700 rounded-2xl md:rounded-3xl bg-ink-900 text-center hover:bg-ink-800 group relative overflow-hidden shadow-lg hover:shadow-[0_0_20px_rgba(234,179,8,0.3)]">
+                    <i class="ph-thin ph-steering-wheel text-4xl md:text-5xl mb-3 md:mb-4 text-yellow-400 group-hover:text-yellow-300 transition-colors mx-auto block"></i>
+                    <span class="font-space text-xs md:text-sm font-bold text-white group-hover:text-yellow-400 transition-colors">Rodas</span>
+                    <span class="block text-[9px] md:text-[10px] text-gray-500 mt-2 uppercase tracking-widest">Proteção 9H</span>
                 </button>
-                <button onclick="toggleAddon(this, 'Hidratação de Couros')" class="addon-pill p-6 border border-ink-700 rounded-3xl bg-ink-900 text-center hover:bg-ink-800 group relative overflow-hidden shadow-lg hover:shadow-[0_0_20px_rgba(249,115,22,0.3)]">
-                    <i class="ph-thin ph-armchair text-5xl mb-4 text-orange-400 group-hover:text-orange-300 transition-colors mx-auto block"></i>
-                    <span class="font-space text-sm font-bold text-white group-hover:text-orange-400 transition-colors">Couro</span>
-                    <span class="block text-[10px] text-gray-500 mt-2 uppercase tracking-widest">Nutrição</span>
+                <button onclick="toggleAddon(this, 'Hidratação de Couros')" class="addon-pill p-4 md:p-6 border border-ink-700 rounded-2xl md:rounded-3xl bg-ink-900 text-center hover:bg-ink-800 group relative overflow-hidden shadow-lg hover:shadow-[0_0_20px_rgba(249,115,22,0.3)]">
+                    <i class="ph-thin ph-armchair text-4xl md:text-5xl mb-3 md:mb-4 text-orange-400 group-hover:text-orange-300 transition-colors mx-auto block"></i>
+                    <span class="font-space text-xs md:text-sm font-bold text-white group-hover:text-orange-400 transition-colors">Couro</span>
+                    <span class="block text-[9px] md:text-[10px] text-gray-500 mt-2 uppercase tracking-widest">Nutrição</span>
                 </button>
-                <button onclick="toggleAddon(this, 'Restauração de Faróis')" class="addon-pill p-6 border border-ink-700 rounded-3xl bg-ink-900 text-center hover:bg-ink-800 group relative overflow-hidden shadow-lg hover:shadow-[0_0_20px_rgba(168,85,247,0.3)]">
-                    <i class="ph-thin ph-headlights text-5xl mb-4 text-purple-400 group-hover:text-purple-300 transition-colors mx-auto block"></i>
-                    <span class="font-space text-sm font-bold text-white group-hover:text-purple-400 transition-colors">Faróis</span>
-                    <span class="block text-[10px] text-gray-500 mt-2 uppercase tracking-widest">Restauração</span>
+                <button onclick="toggleAddon(this, 'Restauração de Faróis')" class="addon-pill p-4 md:p-6 border border-ink-700 rounded-2xl md:rounded-3xl bg-ink-900 text-center hover:bg-ink-800 group relative overflow-hidden shadow-lg hover:shadow-[0_0_20px_rgba(168,85,247,0.3)]">
+                    <i class="ph-thin ph-headlights text-4xl md:text-5xl mb-3 md:mb-4 text-purple-400 group-hover:text-purple-300 transition-colors mx-auto block"></i>
+                    <span class="font-space text-xs md:text-sm font-bold text-white group-hover:text-purple-400 transition-colors">Faróis</span>
+                    <span class="block text-[9px] md:text-[10px] text-gray-500 mt-2 uppercase tracking-widest">Restauração</span>
                 </button>
             </div>
         </div>
@@ -706,151 +731,160 @@
         <div class="absolute inset-0 bg-ink-900/80 pointer-events-none"></div>
 
         <div class="relative z-10">
-            <h2 class="font-bebas text-4xl text-center text-white mb-2 reveal">QUEM EXIGE O MELHOR, APROVA.</h2>
+            <h2 class="font-bebas text-4xl text-center text-white mb-2 reveal">QUEM EXIGE O MELHOR, <span class="text-transparent bg-clip-text bg-gradient-to-r from-tech-cyan to-blue-400 animate-text-glow">APROVA.</span></h2>
             <p class="text-gray-400 font-space text-sm text-center mb-10 reveal">A confiança de proprietários exigentes pelo Rio de Janeiro.</p>
             
-            <!-- Fictional Stats -->
-            <div class="grid grid-cols-3 gap-4 mb-12 text-center border-y border-ink-800 py-8 bg-ink-950/60 stat-group reveal">
+            <!-- Fictional Stats Animadas no Scroll -->
+            <div class="grid grid-cols-3 gap-2 md:gap-4 mb-12 text-center border-y border-ink-800 py-8 bg-ink-950/60 stat-group reveal">
                 <div>
                     <h4 class="font-bebas text-3xl md:text-5xl text-tech-cyan mb-1 drop-shadow-[0_0_15px_rgba(0,208,255,0.4)] flex justify-center items-end">
-                        <span class="stat-counter" data-target="1250">0</span><span class="text-2xl mb-1 ml-1">+</span>
+                        <span class="stat-counter" data-target="1250">0</span><span class="text-xl md:text-2xl mb-1 ml-1">+</span>
                     </h4>
-                    <p class="font-space text-[10px] md:text-xs text-gray-400 uppercase tracking-widest">Serviços Executados</p>
+                    <p class="font-space text-[9px] md:text-xs text-gray-400 uppercase tracking-widest">Serviços Executados</p>
                 </div>
                 <div class="border-x border-ink-800">
                     <h4 class="font-bebas text-3xl md:text-5xl text-tech-cyan mb-1 drop-shadow-[0_0_15px_rgba(0,208,255,0.4)]">
                         <span class="stat-counter" data-target="22">0</span>
                     </h4>
-                    <p class="font-space text-[10px] md:text-xs text-gray-400 uppercase tracking-widest">Municípios Atendidos</p>
+                    <p class="font-space text-[9px] md:text-xs text-gray-400 uppercase tracking-widest">Municípios Atendidos</p>
                 </div>
                 <div>
-                    <h4 class="font-bebas text-3xl md:text-5xl text-tech-cyan mb-1 flex items-center justify-center gap-2 drop-shadow-[0_0_15px_rgba(0,208,255,0.4)]">
+                    <h4 class="font-bebas text-3xl md:text-5xl text-tech-cyan mb-1 flex items-center justify-center gap-1 md:gap-2 drop-shadow-[0_0_15px_rgba(0,208,255,0.4)]">
                         <span class="stat-counter-float" data-target="5.0">0.0</span>
                     </h4>
-                    <p class="font-space text-[10px] md:text-xs text-gray-400 uppercase tracking-widest">Satisfação Google</p>
+                    <p class="font-space text-[9px] md:text-xs text-gray-400 uppercase tracking-widest">Satisfação Google</p>
                 </div>
             </div>
 
-            <!-- Infinite Marquee Container for Cards -->
-            <div class="flex overflow-hidden whitespace-nowrap py-4 mb-12 relative group reveal">
+            <!-- Infinite Marquee Container for Cards (Sem hover pause para não parar nunca) -->
+            <div class="flex overflow-hidden whitespace-nowrap py-4 mb-12 relative reveal">
                 <!-- Fade Edges -->
-                <div class="absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-ink-900 to-transparent z-10"></div>
-                <div class="absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-ink-900 to-transparent z-10"></div>
+                <div class="absolute inset-y-0 left-0 w-8 md:w-16 bg-gradient-to-r from-ink-900 to-transparent z-10 pointer-events-none"></div>
+                <div class="absolute inset-y-0 right-0 w-8 md:w-16 bg-gradient-to-l from-ink-900 to-transparent z-10 pointer-events-none"></div>
                 
-                <div class="animate-marquee-cards flex min-w-full shrink-0 gap-6 px-3 group-hover:[animation-play-state:paused]">
+                <div class="animate-marquee-cards flex min-w-full shrink-0 gap-4 md:gap-6 px-3">
                     
-                    <div class="bg-ink-950 border border-ink-700 p-8 rounded-3xl w-[380px] shadow-lg flex-shrink-0 whitespace-normal">
+                    <div class="bg-ink-950 border border-ink-700 p-6 md:p-8 rounded-3xl w-[300px] md:w-[380px] shadow-lg flex-shrink-0 whitespace-normal">
                         <!-- Google e Estrelas -->
                         <div class="flex items-center justify-between mb-4">
                             <div class="flex text-yellow-400 text-lg gap-1"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
                             <div class="bg-gray-800/50 p-1.5 rounded-full"><i class="ph-bold ph-google-logo text-white text-lg"></i></div>
                         </div>
-                        <p class="font-space text-sm text-gray-300 leading-relaxed pointer-events-none">"Serviço impecável. Vieram até o condomínio na Barra. O vitrificador no meu carro ficou perfeito. Trabalho de mestre."</p>
+                        <p class="font-space text-xs md:text-sm text-gray-300 leading-relaxed pointer-events-none">"Serviço impecável. Vieram até o condomínio na Barra. O vitrificador no meu carro ficou perfeito. Trabalho de mestre."</p>
                         <p class="font-bold text-white text-xs mt-6 uppercase tracking-widest">— Marcelo T. <span class="text-tech-cyan/50 block mt-1">(Barra da Tijuca)</span></p>
                     </div>
                     
-                    <div class="bg-ink-950 border border-ink-700 p-8 rounded-3xl w-[380px] shadow-lg flex-shrink-0 whitespace-normal">
+                    <div class="bg-ink-950 border border-ink-700 p-6 md:p-8 rounded-3xl w-[300px] md:w-[380px] shadow-lg flex-shrink-0 whitespace-normal">
                         <div class="flex items-center justify-between mb-4">
                             <div class="flex text-yellow-400 text-lg gap-1"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
                             <div class="bg-gray-800/50 p-1.5 rounded-full"><i class="ph-bold ph-google-logo text-white text-lg"></i></div>
                         </div>
-                        <p class="font-space text-sm text-gray-300 leading-relaxed pointer-events-none">"Revitalizaram o couro claro do meu SUV. Parecia que tinha saído da loja novamente. Muito cuidado nos detalhes."</p>
+                        <p class="font-space text-xs md:text-sm text-gray-300 leading-relaxed pointer-events-none">"Revitalizaram o couro claro do meu SUV. Parecia que tinha saído da loja novamente. Muito cuidado nos detalhes."</p>
                         <p class="font-bold text-white text-xs mt-6 uppercase tracking-widest">— Camila S. <span class="text-tech-cyan/50 block mt-1">(Leblon)</span></p>
                     </div>
 
-                    <div class="bg-ink-950 border border-ink-700 p-8 rounded-3xl w-[380px] shadow-lg flex-shrink-0 whitespace-normal">
+                    <div class="bg-ink-950 border border-ink-700 p-6 md:p-8 rounded-3xl w-[300px] md:w-[380px] shadow-lg flex-shrink-0 whitespace-normal">
                         <div class="flex items-center justify-between mb-4">
                             <div class="flex text-yellow-400 text-lg gap-1"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
                             <div class="bg-gray-800/50 p-1.5 rounded-full"><i class="ph-bold ph-google-logo text-white text-lg"></i></div>
                         </div>
-                        <p class="font-space text-sm text-gray-300 leading-relaxed pointer-events-none">"O nível de detalhamento nas frestas é absurdo. Eles não lavam carro, eles fazem engenharia estética. Recomendo para todos."</p>
+                        <p class="font-space text-xs md:text-sm text-gray-300 leading-relaxed pointer-events-none">"O nível de detalhamento nas frestas é absurdo. Eles não lavam carro, eles fazem engenharia estética. Recomendo para todos."</p>
                         <p class="font-bold text-white text-xs mt-6 uppercase tracking-widest">— Rodrigo F. <span class="text-tech-cyan/50 block mt-1">(Recreio)</span></p>
                     </div>
 
-                    <div class="bg-ink-950 border border-ink-700 p-8 rounded-3xl w-[380px] shadow-lg flex-shrink-0 whitespace-normal">
+                    <div class="bg-ink-950 border border-ink-700 p-6 md:p-8 rounded-3xl w-[300px] md:w-[380px] shadow-lg flex-shrink-0 whitespace-normal">
                         <div class="flex items-center justify-between mb-4">
                             <div class="flex text-yellow-400 text-lg gap-1"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
                             <div class="bg-gray-800/50 p-1.5 rounded-full"><i class="ph-bold ph-google-logo text-white text-lg"></i></div>
                         </div>
-                        <p class="font-space text-sm text-gray-300 leading-relaxed pointer-events-none">"Gostei muito da praticidade de virem até o meu prédio. O motor do meu carro ficou parecendo zero km sem usar água."</p>
+                        <p class="font-space text-xs md:text-sm text-gray-300 leading-relaxed pointer-events-none">"Gostei muito da praticidade de virem até o meu prédio. O motor do meu carro ficou parecendo zero km sem usar água."</p>
                         <p class="font-bold text-white text-xs mt-6 uppercase tracking-widest">— Felipe M. <span class="text-tech-cyan/50 block mt-1">(Copacabana)</span></p>
                     </div>
 
-                    <div class="bg-ink-950 border border-ink-700 p-8 rounded-3xl w-[380px] shadow-lg flex-shrink-0 whitespace-normal">
+                    <div class="bg-ink-950 border border-ink-700 p-6 md:p-8 rounded-3xl w-[300px] md:w-[380px] shadow-lg flex-shrink-0 whitespace-normal">
                         <div class="flex items-center justify-between mb-4">
                             <div class="flex text-yellow-400 text-lg gap-1"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
                             <div class="bg-gray-800/50 p-1.5 rounded-full"><i class="ph-bold ph-google-logo text-white text-lg"></i></div>
                         </div>
-                        <p class="font-space text-sm text-gray-300 leading-relaxed pointer-events-none">"O polimento removeu anos de marcas de lavagens erradas. A cor original voltou com uma profundidade impressionante."</p>
+                        <p class="font-space text-xs md:text-sm text-gray-300 leading-relaxed pointer-events-none">"O polimento removeu anos de marcas de lavagens erradas. A cor original voltou com uma profundidade impressionante."</p>
                         <p class="font-bold text-white text-xs mt-6 uppercase tracking-widest">— Thiago R. <span class="text-tech-cyan/50 block mt-1">(Tijuca)</span></p>
                     </div>
                 </div>
 
                 <!-- Duplicated for infinite effect -->
-                <div class="animate-marquee-cards flex min-w-full shrink-0 gap-6 px-3 group-hover:[animation-play-state:paused]" aria-hidden="true">
+                <div class="animate-marquee-cards flex min-w-full shrink-0 gap-4 md:gap-6 px-3" aria-hidden="true">
                     <!-- Mesmos cards duplicados para rolagem suave -->
-                    <div class="bg-ink-950 border border-ink-700 p-8 rounded-3xl w-[380px] shadow-lg flex-shrink-0 whitespace-normal">
+                    <div class="bg-ink-950 border border-ink-700 p-6 md:p-8 rounded-3xl w-[300px] md:w-[380px] shadow-lg flex-shrink-0 whitespace-normal">
                         <div class="flex items-center justify-between mb-4">
                             <div class="flex text-yellow-400 text-lg gap-1"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
                             <div class="bg-gray-800/50 p-1.5 rounded-full"><i class="ph-bold ph-google-logo text-white text-lg"></i></div>
                         </div>
-                        <p class="font-space text-sm text-gray-300 leading-relaxed pointer-events-none">"Serviço impecável. Vieram até o condomínio na Barra. O vitrificador no meu carro ficou perfeito. Trabalho de mestre."</p>
+                        <p class="font-space text-xs md:text-sm text-gray-300 leading-relaxed pointer-events-none">"Serviço impecável. Vieram até o condomínio na Barra. O vitrificador no meu carro ficou perfeito. Trabalho de mestre."</p>
                         <p class="font-bold text-white text-xs mt-6 uppercase tracking-widest">— Marcelo T. <span class="text-tech-cyan/50 block mt-1">(Barra da Tijuca)</span></p>
                     </div>
                     
-                    <div class="bg-ink-950 border border-ink-700 p-8 rounded-3xl w-[380px] shadow-lg flex-shrink-0 whitespace-normal">
+                    <div class="bg-ink-950 border border-ink-700 p-6 md:p-8 rounded-3xl w-[300px] md:w-[380px] shadow-lg flex-shrink-0 whitespace-normal">
                         <div class="flex items-center justify-between mb-4">
                             <div class="flex text-yellow-400 text-lg gap-1"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
                             <div class="bg-gray-800/50 p-1.5 rounded-full"><i class="ph-bold ph-google-logo text-white text-lg"></i></div>
                         </div>
-                        <p class="font-space text-sm text-gray-300 leading-relaxed pointer-events-none">"Revitalizaram o couro claro do meu SUV. Parecia que tinha saído da loja novamente. Muito cuidado nos detalhes."</p>
+                        <p class="font-space text-xs md:text-sm text-gray-300 leading-relaxed pointer-events-none">"Revitalizaram o couro claro do meu SUV. Parecia que tinha saído da loja novamente. Muito cuidado nos detalhes."</p>
                         <p class="font-bold text-white text-xs mt-6 uppercase tracking-widest">— Camila S. <span class="text-tech-cyan/50 block mt-1">(Leblon)</span></p>
                     </div>
 
-                    <div class="bg-ink-950 border border-ink-700 p-8 rounded-3xl w-[380px] shadow-lg flex-shrink-0 whitespace-normal">
+                    <div class="bg-ink-950 border border-ink-700 p-6 md:p-8 rounded-3xl w-[300px] md:w-[380px] shadow-lg flex-shrink-0 whitespace-normal">
                         <div class="flex items-center justify-between mb-4">
                             <div class="flex text-yellow-400 text-lg gap-1"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
                             <div class="bg-gray-800/50 p-1.5 rounded-full"><i class="ph-bold ph-google-logo text-white text-lg"></i></div>
                         </div>
-                        <p class="font-space text-sm text-gray-300 leading-relaxed pointer-events-none">"O nível de detalhamento nas frestas é absurdo. Eles não lavam carro, eles fazem engenharia estética. Recomendo para todos."</p>
+                        <p class="font-space text-xs md:text-sm text-gray-300 leading-relaxed pointer-events-none">"O nível de detalhamento nas frestas é absurdo. Eles não lavam carro, eles fazem engenharia estética. Recomendo para todos."</p>
                         <p class="font-bold text-white text-xs mt-6 uppercase tracking-widest">— Rodrigo F. <span class="text-tech-cyan/50 block mt-1">(Recreio)</span></p>
                     </div>
 
-                    <div class="bg-ink-950 border border-ink-700 p-8 rounded-3xl w-[380px] shadow-lg flex-shrink-0 whitespace-normal">
+                    <div class="bg-ink-950 border border-ink-700 p-6 md:p-8 rounded-3xl w-[300px] md:w-[380px] shadow-lg flex-shrink-0 whitespace-normal">
                         <div class="flex items-center justify-between mb-4">
                             <div class="flex text-yellow-400 text-lg gap-1"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
                             <div class="bg-gray-800/50 p-1.5 rounded-full"><i class="ph-bold ph-google-logo text-white text-lg"></i></div>
                         </div>
-                        <p class="font-space text-sm text-gray-300 leading-relaxed pointer-events-none">"Gostei muito da praticidade de virem até o meu prédio. O motor do meu carro ficou parecendo zero km sem usar água."</p>
+                        <p class="font-space text-xs md:text-sm text-gray-300 leading-relaxed pointer-events-none">"Gostei muito da praticidade de virem até o meu prédio. O motor do meu carro ficou parecendo zero km sem usar água."</p>
                         <p class="font-bold text-white text-xs mt-6 uppercase tracking-widest">— Felipe M. <span class="text-tech-cyan/50 block mt-1">(Copacabana)</span></p>
                     </div>
 
-                    <div class="bg-ink-950 border border-ink-700 p-8 rounded-3xl w-[380px] shadow-lg flex-shrink-0 whitespace-normal">
+                    <div class="bg-ink-950 border border-ink-700 p-6 md:p-8 rounded-3xl w-[300px] md:w-[380px] shadow-lg flex-shrink-0 whitespace-normal">
                         <div class="flex items-center justify-between mb-4">
                             <div class="flex text-yellow-400 text-lg gap-1"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
                             <div class="bg-gray-800/50 p-1.5 rounded-full"><i class="ph-bold ph-google-logo text-white text-lg"></i></div>
                         </div>
-                        <p class="font-space text-sm text-gray-300 leading-relaxed pointer-events-none">"O polimento removeu anos de marcas de lavagens erradas. A cor original voltou com uma profundidade impressionante."</p>
+                        <p class="font-space text-xs md:text-sm text-gray-300 leading-relaxed pointer-events-none">"O polimento removeu anos de marcas de lavagens erradas. A cor original voltou com uma profundidade impressionante."</p>
                         <p class="font-bold text-white text-xs mt-6 uppercase tracking-widest">— Thiago R. <span class="text-tech-cyan/50 block mt-1">(Tijuca)</span></p>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Territory Map Logic -->
-        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center relative z-10 pb-20">
+        <!-- Divisor Geométrico 4 (Prova Social -> Mapa) -->
+        <div class="w-full bg-ink-900 leading-none absolute bottom-0 left-0 z-20">
+            <svg class="block w-full h-12 md:h-16" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M1200 120L0 120 0 0 1200 120z" class="fill-ink-950"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Territory Map Logic -->
+    <section class="bg-ink-950 pt-20 pb-20 relative z-10 border-b border-ink-800">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
             <!-- Map Info -->
             <div class="reveal">
                 <div class="inline-flex items-center gap-2 text-tech-cyan font-space text-xs tracking-widest font-bold mb-4 uppercase">
                     <span class="w-2 h-2 rounded-full bg-tech-cyan animate-pulse"></span>
                     Cobertura Ativa
                 </div>
-                <h2 class="font-bebas text-5xl mb-4 text-white">O ATELIER VAI ATÉ VOCÊ.</h2>
+                <h2 class="font-bebas text-5xl mb-4 text-white">O ATELIER VAI ATÉ <span class="text-transparent bg-clip-text bg-gradient-to-r from-tech-cyan to-blue-400 animate-text-glow">VOCÊ.</span></h2>
                 <p class="text-gray-400 font-space text-sm leading-relaxed mb-6">
                     Temos atendimento prioritário e focado em <strong class="text-white">Barra da Tijuca, Recreio e Zona Sul</strong>, mas nossa equipe móvel <strong class="text-white">atende todo o Rio de Janeiro</strong> com a mesma excelência.
                 </p>
                 
-                <div class="bg-ink-950 border border-ink-800 rounded-xl p-5 mb-8 flex items-center gap-4 shadow-inner">
+                <div class="bg-ink-900 border border-ink-800 rounded-xl p-5 mb-8 flex items-center gap-4 shadow-inner">
                     <i class="ph-thin ph-clock text-3xl text-tech-cyan"></i>
                     <div>
                         <p class="text-white font-bold text-sm">Horário de Funcionamento</p>
@@ -858,7 +892,7 @@
                     </div>
                 </div>
 
-                <!-- Restore Map CTA -->
+                <!-- Restore Map CTA Solid -->
                 <div class="flex flex-col sm:flex-row gap-4 mt-6">
                     <button onclick="openWAGeneral()" class="animate-pulse-glow-cyan bg-tech-cyan hover:bg-blue-400 text-ink-950 px-8 py-4 rounded-full font-space text-xs tracking-widest font-bold transition-colors flex justify-center items-center gap-2">
                         <i class="ph-bold ph-calendar-plus text-lg"></i> CONSULTAR DISPONIBILIDADE
@@ -867,7 +901,7 @@
             </div>
 
             <!-- Google Maps Embed -->
-            <div class="relative h-[400px] bg-ink-900 border border-ink-700 rounded-3xl overflow-hidden shadow-[0_0_40px_rgba(0,208,255,0.15)] p-2 reveal delay-100">
+            <div class="relative h-[300px] md:h-[400px] bg-ink-900 border border-ink-700 rounded-3xl overflow-hidden shadow-[0_0_40px_rgba(0,208,255,0.15)] p-2 reveal delay-100">
                 <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d235222.09176375088!2d-43.513467971764724!3d-22.89885871183184!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9bde559108a05b%3A0x50dc426c672fd24e!2sRio%20de%20Janeiro%2C%20RJ!5e0!3m2!1spt-BR!2sbr!4v1711915012345!5m2!1spt-BR!2sbr" width="100%" height="100%" style="border:0; border-radius: 1.25rem;" class="map-dark pointer-events-none" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                 <div class="absolute inset-0 pointer-events-none rounded-3xl bg-gradient-to-tr from-ink-900/80 via-transparent to-tech-blue/10"></div>
             </div>
@@ -875,16 +909,16 @@
     </section>
 
     <!-- Final Offer -->
-    <section class="py-32 bg-ink-950 text-center relative border-b border-ink-800 overflow-hidden">
+    <section class="py-24 md:py-32 bg-ink-950 text-center relative overflow-hidden border-b border-ink-800">
         
         <!-- ROLLER 3: Fundo Inclinado -->
         <div class="absolute top-1/2 left-0 w-full -translate-y-1/2 -rotate-3 scale-110 bg-tech-cyan/5 border-y border-tech-cyan/20 flex overflow-hidden whitespace-nowrap py-6 z-0 pointer-events-none">
-            <div class="animate-marquee-slow flex min-w-full shrink-0 items-center justify-around gap-12 px-6 font-space text-xl tracking-[0.3em] font-bold text-tech-cyan/20 uppercase">
+            <div class="animate-marquee-slow flex min-w-full shrink-0 items-center justify-around gap-12 px-6 font-space text-lg md:text-xl tracking-[0.3em] font-bold text-tech-cyan/20 uppercase">
                 <span>O Padrão Prime Wash RJ</span> • 
                 <span>Exclusividade e Preservação</span> • 
                 <span>Seu Investimento Protegido</span> • 
             </div>
-            <div class="animate-marquee-slow flex min-w-full shrink-0 items-center justify-around gap-12 px-6 font-space text-xl tracking-[0.3em] font-bold text-tech-cyan/20 uppercase" aria-hidden="true">
+            <div class="animate-marquee-slow flex min-w-full shrink-0 items-center justify-around gap-12 px-6 font-space text-lg md:text-xl tracking-[0.3em] font-bold text-tech-cyan/20 uppercase" aria-hidden="true">
                 <span>O Padrão Prime Wash RJ</span> • 
                 <span>Exclusividade e Preservação</span> • 
                 <span>Seu Investimento Protegido</span> • 
@@ -897,14 +931,14 @@
         </div>
         
         <div class="max-w-3xl mx-auto px-6 relative z-10 reveal">
-            <h2 class="font-bebas text-5xl md:text-7xl mb-6 text-white drop-shadow-lg">SUA GARAGEM MERECE O PADRÃO PRIME WASH RJ.</h2>
+            <h2 class="font-bebas text-5xl md:text-7xl mb-6 text-white drop-shadow-lg">SUA GARAGEM MERECE O <span class="text-transparent bg-clip-text bg-gradient-to-r from-tech-cyan to-blue-400 animate-text-glow">PADRÃO PRIME WASH RJ.</span></h2>
             <p class="text-gray-400 font-space text-sm mb-12 max-w-xl mx-auto">
                 Garanta a integridade e a valorização do seu investimento. Vagas limitadas por semana devido à alta exigência dos nossos protocolos.
             </p>
             
             <div class="flex flex-col items-center gap-6">
                 <!-- Animated Green CTA Solid -->
-                <button onclick="openWAGeneral()" class="animate-pulse-glow-green bg-wapp text-white px-10 py-5 rounded-full font-space font-bold tracking-widest text-sm hover:bg-green-500 transition-colors flex items-center justify-center gap-3">
+                <button onclick="openWAGeneral()" class="animate-pulse-glow-green bg-wapp text-white px-8 md:px-10 py-4 md:py-5 rounded-full font-space font-bold tracking-widest text-xs md:text-sm hover:bg-green-500 transition-colors flex items-center justify-center gap-3">
                     <i class="ph-fill ph-whatsapp text-2xl"></i> AGENDAR ATENDIMENTO AGORA
                 </button>
                 
@@ -914,11 +948,11 @@
     </section>
 
     <!-- Footer de Autoridade -->
-    <footer class="bg-ink-950 pt-20 pb-12 relative z-20 border-t border-ink-800">
+    <footer class="bg-ink-950 pt-20 pb-12 relative z-20">
         <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
             <!-- Col 1: Brand (Apenas Logo sem texto Prime Wash) -->
             <div class="col-span-1 md:col-span-2">
-                <div class="mb-6">
+                <div class="mb-6 flex">
                     <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774999103/PRIME_Wash_RJ_-_Mockup_130326_3_1_glfdj2.png" class="w-40 object-contain drop-shadow-[0_0_15px_rgba(0,208,255,0.1)]" alt="Prime Wash">
                 </div>
                 <p class="text-gray-400 font-space text-xs leading-relaxed max-w-sm mb-6">
@@ -1013,6 +1047,20 @@
             overlay.classList.toggle('open');
         }
 
+        // --- VIDEO AUDIO TOGGLE ---
+        function toggleVideoMute() {
+            const vid = document.getElementById('promoVideo');
+            const icon = document.getElementById('muteIcon');
+            if (vid) {
+                vid.muted = !vid.muted;
+                if (vid.muted) {
+                    icon.classList.replace('ph-speaker-high', 'ph-speaker-slash');
+                } else {
+                    icon.classList.replace('ph-speaker-slash', 'ph-speaker-high');
+                }
+            }
+        }
+
         // --- FLIP CARDS LOGIC ---
         function toggleFlip(event, element) {
             if(event.target.tagName.toLowerCase() === 'button' || event.target.closest('button')) {
@@ -1062,14 +1110,12 @@
                             update();
                         });
 
-                        // Para o observer apenas para este grupo (permite multiplos conteudos em scroll)
                         obs.unobserve(group); 
                     }
                 });
             }, { threshold: 0.5 });
 
-            // Seleciona todos os containers de estatística para disparar ao longo da rolagem
-            const statContainers = document.querySelectorAll('#stats-container, .stat-group');
+            const statContainers = document.querySelectorAll('.stat-group');
             statContainers.forEach(container => observer.observe(container));
         });
 
@@ -1152,6 +1198,16 @@
         function nextStep(currentId, nextId, key, value) {
             if(key) answers[key] = value;
             
+            // Logica especial para motocicleta: esconde Higienização Interna (cabine)
+            if (key === 'categoria') {
+                const optCabine = document.getElementById('optCabine');
+                if (value === 'Motocicleta') {
+                    optCabine.style.display = 'none';
+                } else {
+                    optCabine.style.display = 'flex';
+                }
+            }
+            
             const currentStepEl = document.getElementById(currentId);
             currentStepEl.querySelectorAll('.q-opt').forEach(opt => opt.classList.remove('chosen'));
             event.currentTarget.classList.add('chosen');
@@ -1204,6 +1260,9 @@
             document.querySelectorAll('.q-opt').forEach(o => o.classList.remove('chosen'));
             document.getElementById('qStep1').classList.add('active');
             document.getElementById('qProgress').style.width = '33%';
+            
+            // Restaura exibição do optCabine por garantia
+            document.getElementById('optCabine').style.display = 'flex';
         }
 
         // --- GENERAL HELPERS ---
