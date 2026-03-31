@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prime Wash RJ — Atelier de Detalhamento Automotivo</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ink: {
+                            950: '#020305',
+                            900: '#06080C',
+                            800: '#0E111A',
+                            700: '#171C28',
+                            600: '#212738',
+                        },
+                        tech: {
+                            blue: '#1E40AF',
+                            cyan: '#00d0ff', 
+                        },
+                        tier: {
+                            silver: '#9CA3AF',
+                            gold: '#D4A017',
+                            diamond: '#00d0ff'
+                        },
+                        wapp: '#25D366',
+                    },
+                    fontFamily: {
+                        bebas: ['"Bebas Neue"', 'sans-serif'],
+                        dm: ['"DM Sans"', 'sans-serif'],
+                        space: ['"Space Mono"', 'monospace'],
+                    },
+                    animation: {
+                        'loader-bar': 'load 2s ease-in-out forwards',
+                        'pulse-glow-cyan': 'pulseGlowCyan 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'pulse-glow-green': 'pulseGlowGreen 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'pulse-glow-white': 'pulseGlowWhite 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'marquee-fast': 'marquee 15s linear infinite',
+                        'marquee-slow': 'marquee 40s linear infinite',
+                        'marquee-cards': 'marquee 40s linear infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        load: {
+                            '0%': { width: '0%' },
+                            '100%': { width: '100%' }
+                        },
+                        pulseGlowCyan: {
+                            '0%, 100%': { boxShadow: '0 0 15px rgba(0, 208, 255, 0.4)' },
+                            '50%': { boxShadow: '0 0 30px rgba(0, 208, 255, 0.8)' },
+                        },
+                        pulseGlowGreen: {
+                            '0%, 100%': { boxShadow: '0 0 15px rgba(37, 211, 102, 0.4)' },
+                            '50%': { boxShadow: '0 0 30px rgba(37, 211, 102, 0.8)' },
+                        },
+                        pulseGlowWhite: {
+                            '0%, 100%': { boxShadow: '0 0 15px rgba(255, 255, 255, 0.2)' },
+                            '50%': { boxShadow: '0 0 30px rgba(255, 255, 255, 0.4)' },
+                        },
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-100%)' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-15px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #06080C;
+            color: #F8FAFC;
+        }
+        
+        /* Textures */
+        .bg-carbon {
+            background-image: radial-gradient(#212738 1px, transparent 1px);
+            background-size: 16px 16px;
+        }
+        .bg-grid {
+            background-image: linear-gradient(#171C28 1px, transparent 1px), linear-gradient(90deg, #171C28 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+        .bg-dots {
+            background-image: radial-gradient(rgba(0, 208, 255, 0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* Instagram Gradient */
+        .bg-insta {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0E111A; }
+        ::-webkit-scrollbar-thumb { background: #212738; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #00d0ff; }
+
+        /* Hide Scrollbar for Carousels */
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Reveal Animations */
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+
+        /* 3D Flip Cards */
+        .flip-card {
+            background-color: transparent;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card-inner.is-flipped {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 1.5rem;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Quiz UI */
+        .quiz-step { display: none; opacity: 0; transition: opacity 0.3s ease; }
+        .quiz-step.active { display: block; opacity: 1; }
+        .q-opt.chosen { border-color: #00d0ff; background-color: rgba(0, 208, 255, 0.1); }
+
+        /* Addons & Tiers */
+        .addon-pill, .tier-btn { transition: all 0.2s; }
+        .addon-pill.on {
+            border-color: #00d0ff;
+            background-color: rgba(0, 208, 255, 0.15);
+            color: #00d0ff;
+            box-shadow: 0 0 20px rgba(0, 208, 255, 0.3);
+        }
+        .tier-card.selected {
+            border-color: #00d0ff !important;
+            background-color: rgba(0, 208, 255, 0.05) !important;
+            box-shadow: 0 0 40px rgba(0, 208, 255, 0.2) !important;
+            transform: translateY(-5px);
+        }
+
+        /* Floating Elements */
+        #addonBar { transform: translateY(150%); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        #addonBar.show { transform: translateY(0); }
+        #preloader { transition: opacity 0.5s ease; }
+        #preloader.fade-out { opacity: 0; pointer-events: none; }
+        .text-stroke { -webkit-text-stroke: 1px #00d0ff; color: transparent; }
+        .map-dark { filter: grayscale(80%) invert(100%) contrast(90%) hue-rotate(200deg); }
+
+        /* Sidebar Menu */
+        #sidebar { transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        #sidebar.open { transform: translateX(0); }
+        #sidebar-overlay { opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
+        #sidebar-overlay.open { opacity: 1; pointer-events: all; }
+    </style>
+</head>
+<body class="font-dm antialiased relative pb-24 bg-ink-950 overflow-hidden" id="bodyEl">
+
+    <!-- Preloader (Nova Logo) -->
+    <div id="preloader" class="fixed inset-0 z-[9999] bg-ink-950 flex flex-col items-center justify-center">
+        <!-- Logo Grande sem bordas/fundo -->
+        <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774999103/PRIME_Wash_RJ_-_Mockup_130326_3_1_glfdj2.png" alt="Prime Wash Logo" class="w-48 md:w-64 object-contain mb-8 animate-pulse">
+        
+        <p class="font-space text-xs text-gray-400 uppercase tracking-[0.4em] mb-10 text-center">Iniciando Experiência <br><span class="text-tech-cyan">Engenharia Estética</span></p>
+        
+        <!-- Barra de Carregamento Fina -->
+        <div class="w-64 h-[2px] bg-ink-800 overflow-hidden">
+            <div class="h-full bg-tech-cyan w-0 animate-loader-bar"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-24 left-1/2 -translate-x-1/2 z-[100] bg-tech-blue/90 backdrop-blur-md border border-tech-cyan text-white px-6 py-4 rounded-full font-space text-sm shadow-[0_0_40px_rgba(0,208,255,0.5)] flex items-center gap-3 transition-all duration-500 opacity-0 pointer-events-none -translate-y-8">
+        <i class="ph-bold ph-spinner-gap animate-spin text-2xl text-tech-cyan"></i>
+        <span class="font-bold tracking-wide">Preparando seu orçamento...</span>
+    </div>
+
+    <!-- Top Roller -->
+    <div class="bg-tech-cyan flex overflow-hidden whitespace-nowrap py-1.5 z-40 relative">
+        <div class="animate-marquee-slow flex min-w-full shrink-0 items-center justify-around gap-8 px-4 font-space text-[10px] font-bold tracking-[0.2em] text-ink-950 uppercase">
+            <span>Agenda aberta para esta semana</span><i class="ph-fill ph-shield-check"></i>
+            <span>Atendimento VIP no seu endereço</span><i class="ph-fill ph-shield-check"></i>
+            <span>Vagas Limitadas</span><i class="ph-fill ph-shield-check"></i>
+        </div>
+        <div class="animate-marquee-slow flex min-w-full shrink-0 items-center justify-around gap-8 px-4 font-space text-[10px] font-bold tracking-[0.2em] text-ink-950 uppercase" aria-hidden="true">
+            <span>Agenda aberta para esta semana</span><i class="ph-fill ph-shield-check"></i>
+            <span>Atendimento VIP no seu endereço</span><i class="ph-fill ph-shield-check"></i>
+            <span>Vagas Limitadas</span><i class="ph-fill ph-shield-check"></i>
+        </div>
+    </div>
+
+    <!-- Sidebar Overlay & Menu -->
+    <div id="sidebar-overlay" onclick="toggleMenu()" class="fixed inset-0 bg-ink-950/80 backdrop-blur-sm z-[60]"></div>
+    <div id="sidebar" class="fixed top-0 right-0 h-full w-80 bg-ink-900 border-l border-ink-800 z-[70] shadow-2xl flex flex-col p-8">
+        <div class="flex justify-end mb-12">
+            <button onclick="toggleMenu()" class="text-gray-400 hover:text-tech-cyan text-3xl transition-colors">
+                <i class="ph ph-x"></i>
+            </button>
+        </div>
+        <div class="flex flex-col gap-8 font-bebas text-3xl tracking-widest">
+            <a href="#quem-somos" onclick="toggleMenu()" class="text-white hover:text-tech-cyan transition-colors">O ATELIER</a>
+            <a href="#diagnostico" onclick="toggleMenu()" class="text-white hover:text-tech-cyan transition-colors">DIAGNÓSTICO TÉCNICO</a>
+            <a href="#protocolos" onclick="toggleMenu()" class="text-white hover:text-tech-cyan transition-colors">PROTOCOLOS & A LA CARTE</a>
+            <a href="#prova-social" onclick="toggleMenu()" class="text-white hover:text-tech-cyan transition-colors">PROVA SOCIAL</a>
+        </div>
+        <div class="mt-auto">
+            <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774999103/PRIME_Wash_RJ_-_Mockup_130326_3_1_glfdj2.png" class="w-32 opacity-50 mx-auto" alt="Logo">
+        </div>
+    </div>
+
+    <!-- Navigation (Sticky) -->
+    <nav class="sticky w-full z-50 top-0 border-b border-ink-800/80 bg-ink-900/90 backdrop-blur-lg">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center">
+                <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774996681/PRIME_Wash_RJ_-_Mockup_130326_2_1_z4scia.png" alt="Prime Wash RJ" class="h-6 md:h-7 object-contain">
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <!-- CTA Sólido Padrão -->
+                <button onclick="openWAGeneral()" class="animate-pulse-glow-cyan bg-tech-cyan text-ink-950 px-8 py-2.5 rounded-full font-space text-xs tracking-widest font-bold transition-all hover:bg-blue-400">
+                    AGENDAR
+                </button>
+                <button onclick="toggleMenu()" class="text-white hover:text-tech-cyan text-3xl transition-colors ml-2">
+                    <i class="ph ph-list"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative pt-24 pb-32 lg:pt-36 lg:pb-40 bg-carbon overflow-hidden">
+        <!-- Logo Quadrada Watermark Centralizada (Abaixo da escrita) -->
+        <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-0">
+            <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774996681/Captura_de_tela_2026-03-31_193605_zhj8jy.png" class="w-[500px] md:w-[600px] opacity-10 object-contain" alt="Watermark">
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-6 relative z-10 text-center">
+            <div class="reveal inline-flex items-center gap-2 border border-tech-cyan/30 bg-tech-cyan/5 text-tech-cyan font-space text-xs px-4 py-2 rounded-full mb-8 uppercase tracking-[0.2em]">
+                <span class="w-2 h-2 rounded-full bg-tech-cyan animate-pulse"></span>
+                Serviço de Detalhamento Mobile
+            </div>
+            
+            <h1 class="reveal delay-100 font-bebas text-5xl md:text-7xl lg:text-8xl tracking-tight leading-[0.9] mb-6 text-white drop-shadow-2xl">
+                O ÁPICE DA PRESERVAÇÃO AUTOMOTIVA <br class="hidden md:block"> 
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-tech-cyan to-blue-400">NO CONFORTO DO SEU ENDEREÇO.</span>
+            </h1>
+            
+            <p class="reveal delay-200 text-gray-400 text-lg md:text-xl max-w-3xl mx-auto mb-12 font-light leading-relaxed">
+                Transformamos sua garagem em um atelier técnico de detalhamento. Sem deslocamentos. Sem esperas. Apenas resultados de nível internacional.
+            </p>
+
+            <!-- CTA Sólido -->
+            <a href="#diagnostico" class="animate-pulse-glow-white reveal delay-300 inline-flex bg-white text-ink-950 px-10 py-5 rounded-full font-space font-bold tracking-[0.2em] text-sm hover:bg-gray-200 transition-colors items-center justify-center gap-3">
+                INICIAR DIAGNÓSTICO <i class="ph-bold ph-arrow-down-right text-lg"></i>
+            </a>
+        </div>
+
+        <!-- Tech Divider SVG at Bottom -->
+        <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none z-10">
+            <svg class="relative block w-full h-12" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M1200 120L0 120 0 0 1200 120z" class="fill-ink-950"></path>
+                <path d="M1200 120L0 120 0 118 1200 118z" class="fill-tech-cyan/50"></path>
+            </svg>
+        </div>
+    </header>
+
+    <!-- Quem Somos (About Us) | Texture: bg-dots -->
+    <section id="quem-somos" class="pt-24 pb-20 bg-ink-950 bg-dots relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center relative z-10">
+            <!-- Copy Content -->
+            <div class="reveal">
+                <div class="flex items-center gap-4 mb-6">
+                    <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774999103/PRIME_Wash_RJ_-_Mockup_130326_3_1_glfdj2.png" class="h-16 object-contain opacity-90 drop-shadow-[0_0_15px_rgba(0,208,255,0.3)]" alt="Logo">
+                </div>
+                <h2 class="font-bebas text-5xl md:text-6xl text-white mb-6">O ATELIER <br><span class="text-tech-cyan">PRIME WASH</span></h2>
+                <p class="text-gray-400 text-lg leading-relaxed mb-6">
+                    Não somos um simples serviço de limpeza. Somos engenheiros da estética e <strong class="text-white">especialistas em preservação de ativos</strong>.
+                </p>
+                <p class="text-gray-400 text-sm leading-relaxed mb-8">
+                    Nossa equipe utiliza protocolos rigorosos e a linha premium da <strong>Vonixx</strong> para garantir que seu veículo receba o melhor tratamento químico e técnico disponível no mercado carioca. A excelência está nos detalhes invisíveis.
+                </p>
+
+                <!-- Novos Botões (Insta + WA) - Totalmente Arredondados Sólidos -->
+                <div class="flex flex-col sm:flex-row gap-4 mt-8">
+                    <a href="https://instagram.com/primewashrj" target="_blank" class="bg-insta text-white px-8 py-4 rounded-full font-space font-bold tracking-widest text-xs flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(236,72,153,0.3)] hover:scale-105 transition-transform">
+                        <i class="ph-fill ph-instagram-logo text-xl"></i> INSTAGRAM
+                    </a>
+                    <button onclick="openWAGeneral()" class="animate-pulse-glow-green bg-wapp text-white px-8 py-4 rounded-full font-space font-bold tracking-widest text-xs flex items-center justify-center gap-2 hover:bg-green-500 transition-colors">
+                        <i class="ph-fill ph-whatsapp text-xl"></i> FALAR COM ESPECIALISTA
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Video Container (4:5 Aspect Ratio) -->
+            <div class="relative reveal delay-100 flex justify-center lg:justify-end">
+                <div class="absolute inset-0 bg-tech-cyan/20 blur-[80px] rounded-full transform scale-90"></div>
+                <div class="relative z-10 rounded-[2.5rem] overflow-hidden border border-ink-700 shadow-[0_0_50px_rgba(0,208,255,0.2)] bg-ink-900 aspect-[4/5] w-full max-w-sm flex items-center justify-center">
+                    <video src="https://res.cloudinary.com/dm9mnc97u/video/upload/v1774997487/WhatsAppVideo2026-03-15at21.39.40-ezgif.com-gif-maker_zogjqv.webm" autoplay loop muted playsinline class="w-full h-full object-cover"></video>
+                </div>
+            </div>
+        </div>
+
+        <!-- ROLLER: Produtos Vonixx Exclusivo -->
+        <div class="mt-20 bg-ink-900 border-y border-ink-800 flex overflow-hidden whitespace-nowrap py-5 relative shadow-[0_0_20px_rgba(0,0,0,0.5)] z-10">
+            <div class="absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-ink-900 to-transparent z-10"></div>
+            <div class="absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-ink-900 to-transparent z-10"></div>
+            
+            <div class="animate-marquee-fast flex min-w-full shrink-0 items-center justify-around gap-12 px-6 font-space text-sm tracking-[0.2em] uppercase font-bold">
+                <span class="flex items-center gap-2"><i class="ph-fill ph-flask text-green-500"></i> <span class="text-green-500">Izer (Descontaminante)</span></span>
+                <span class="flex items-center gap-2"><i class="ph-fill ph-flask text-purple-500"></i> <span class="text-purple-500">V-Floc (Shampoo)</span></span>
+                <span class="flex items-center gap-2"><i class="ph-fill ph-flask text-blue-500"></i> <span class="text-blue-500">Sintra (APC Interno)</span></span>
+                <span class="flex items-center gap-2"><i class="ph-fill ph-flask text-yellow-500"></i> <span class="text-yellow-500">Native (Carnaúba)</span></span>
+                <span class="flex items-center gap-2"><i class="ph-fill ph-flask text-gray-400"></i> <span class="text-gray-400">V-Plastic (Restaurador)</span></span>
+                <span class="flex items-center gap-2"><i class="ph-fill ph-flask text-pink-500"></i> <span class="text-pink-500">Sinergy (Coating)</span></span>
+            </div>
+            <div class="animate-marquee-fast flex min-w-full shrink-0 items-center justify-around gap-12 px-6 font-space text-sm tracking-[0.2em] uppercase font-bold" aria-hidden="true">
+                <span class="flex items-center gap-2"><i class="ph-fill ph-flask text-green-500"></i> <span class="text-green-500">Izer</span></span>
+                <span class="flex items-center gap-2"><i class="ph-fill ph-flask text-purple-500"></i> <span class="text-purple-500">V-Floc</span></span>
+                <span class="flex items-center gap-2"><i class="ph-fill ph-flask text-blue-500"></i> <span class="text-blue-500">Sintra</span></span>
+                <span class="flex items-center gap-2"><i class="ph-fill ph-flask text-yellow-500"></i> <span class="text-yellow-500">Native</span></span>
+                <span class="flex items-center gap-2"><i class="ph-fill ph-flask text-gray-400"></i> <span class="text-gray-400">V-Plastic</span></span>
+                <span class="flex items-center gap-2"><i class="ph-fill ph-flask text-pink-500"></i> <span class="text-pink-500">Sinergy</span></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Quiz (Diagnóstico Técnico) | Texture: bg-carbon -->
+    <section id="diagnostico" class="py-24 bg-ink-950 bg-carbon relative border-b border-ink-800">
+        <div class="max-w-3xl mx-auto px-6">
+            <div class="text-center mb-12 reveal">
+                <!-- Branding in Header -->
+                <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774999103/PRIME_Wash_RJ_-_Mockup_130326_3_1_glfdj2.png" class="h-10 mx-auto mb-4 opacity-50" alt="Logo">
+                <h2 class="font-bebas text-5xl mb-4 text-white">DIAGNÓSTICO TÉCNICO</h2>
+                <p class="text-gray-400 font-space text-sm">Responda com emojis para gerarmos o plano de intervenção ideal.</p>
+            </div>
+
+            <div class="reveal delay-100 bg-ink-900 border border-ink-700 rounded-3xl p-6 md:p-10 shadow-2xl relative overflow-hidden">
+                <!-- Progress Bar -->
+                <div class="absolute top-0 left-0 w-full h-1 bg-ink-800">
+                    <div id="qProgress" class="h-full bg-tech-cyan transition-all duration-500 w-[33%] shadow-[0_0_10px_rgba(0,208,255,0.8)]"></div>
+                </div>
+
+                <!-- Step 1 -->
+                <div id="qStep1" class="quiz-step active mt-4 relative z-10">
+                    <span class="text-tech-cyan font-space text-xs font-bold tracking-widest mb-2 block">ETAPA 01 // 03</span>
+                    <h3 class="text-2xl font-medium mb-6 text-white">Qual a categoria do seu veículo?</h3>
+                    <div class="grid gap-3">
+                        <button class="q-opt w-full text-left p-5 bg-ink-950 border border-ink-700 rounded-xl hover:border-tech-cyan transition-colors flex justify-between items-center" onclick="nextStep('qStep1', 'qStep2', 'categoria', 'Hatch / Compacto')">
+                            <span class="font-space text-sm text-gray-200"><span class="text-xl mr-2">🚗</span> Hatch / Compacto</span>
+                        </button>
+                        <button class="q-opt w-full text-left p-5 bg-ink-950 border border-ink-700 rounded-xl hover:border-tech-cyan transition-colors flex justify-between items-center" onclick="nextStep('qStep1', 'qStep2', 'categoria', 'Sedan / Médio')">
+                            <span class="font-space text-sm text-gray-200"><span class="text-xl mr-2">🚘</span> Sedan / Médio</span>
+                        </button>
+                        <button class="q-opt w-full text-left p-5 bg-ink-950 border border-ink-700 rounded-xl hover:border-tech-cyan transition-colors flex justify-between items-center" onclick="nextStep('qStep1', 'qStep2', 'categoria', 'SUV / Picape')">
+                            <span class="font-space text-sm text-gray-200"><span class="text-xl mr-2">🚙</span> SUV / Picape</span>
+                        </button>
+                        <button class="q-opt w-full text-left p-5 bg-ink-950 border border-ink-700 rounded-xl hover:border-tech-cyan transition-colors flex justify-between items-center" onclick="nextStep('qStep1', 'qStep2', 'categoria', 'Motocicleta')">
+                            <span class="font-space text-sm text-gray-200"><span class="text-xl mr-2">🏍️</span> Motocicleta</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div id="qStep2" class="quiz-step mt-4 relative z-10">
+                    <button onclick="prevStep('qStep2', 'qStep1')" class="text-gray-500 hover:text-white mb-6 flex items-center gap-2 text-xs font-space tracking-widest transition-colors">
+                        <i class="ph-bold ph-arrow-left"></i> VOLTAR
+                    </button>
+                    <span class="text-tech-cyan font-space text-xs font-bold tracking-widest mb-2 block">ETAPA 02 // 03</span>
+                    <h3 class="text-2xl font-medium mb-6 text-white">Qual o foco da intervenção?</h3>
+                    <div class="grid gap-3">
+                        <button class="q-opt w-full text-left p-5 bg-ink-950 border border-ink-700 rounded-xl hover:border-tech-cyan transition-colors flex justify-between items-center" onclick="nextStep('qStep2', 'qStep3', 'foco', 'Limpeza Profunda')">
+                            <span class="font-space text-sm text-gray-200"><span class="text-xl mr-2">🧼</span> Limpeza Profunda (Foco sujidade)</span>
+                        </button>
+                        <button class="q-opt w-full text-left p-5 bg-ink-950 border border-ink-700 rounded-xl hover:border-tech-cyan transition-colors flex justify-between items-center" onclick="nextStep('qStep2', 'qStep3', 'foco', 'Correção e Brilho')">
+                            <span class="font-space text-sm text-gray-200"><span class="text-xl mr-2">✨</span> Correção e Brilho (Restaurar pintura)</span>
+                        </button>
+                        <button class="q-opt w-full text-left p-5 bg-ink-950 border border-ink-700 rounded-xl hover:border-tech-cyan transition-colors flex justify-between items-center" onclick="nextStep('qStep2', 'qStep3', 'foco', 'Proteção Máxima')">
+                            <span class="font-space text-sm text-gray-200"><span class="text-xl mr-2">🛡️</span> Proteção Máxima (Vitrificação)</span>
+                        </button>
+                        <button class="q-opt w-full text-left p-5 bg-ink-950 border border-ink-700 rounded-xl hover:border-tech-cyan transition-colors flex justify-between items-center" onclick="nextStep('qStep2', 'qStep3', 'foco', 'Higienização Interna')">
+                            <span class="font-space text-sm text-gray-200"><span class="text-xl mr-2">🛋️</span> Interior (Higienização cabine)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div id="qStep3" class="quiz-step mt-4 relative z-10">
+                    <button onclick="prevStep('qStep3', 'qStep2')" class="text-gray-500 hover:text-white mb-6 flex items-center gap-2 text-xs font-space tracking-widest transition-colors">
+                        <i class="ph-bold ph-arrow-left"></i> VOLTAR
+                    </button>
+                    <span class="text-tech-cyan font-space text-xs font-bold tracking-widest mb-2 block">ETAPA 03 // 03</span>
+                    <h3 class="text-2xl font-medium mb-6 text-white">Onde o serviço será executado?</h3>
+                    <div class="grid gap-3">
+                        <button class="q-opt w-full text-left p-5 bg-ink-950 border border-ink-700 rounded-xl hover:border-tech-cyan transition-colors flex justify-between items-center" onclick="finishQuiz('Residência')">
+                            <span class="font-space text-sm text-gray-200"><span class="text-xl mr-2">🏠</span> Residência (Garagem Coberta)</span>
+                        </button>
+                        <button class="q-opt w-full text-left p-5 bg-ink-950 border border-ink-700 rounded-xl hover:border-tech-cyan transition-colors flex justify-between items-center" onclick="finishQuiz('Empresa')">
+                            <span class="font-space text-sm text-gray-200"><span class="text-xl mr-2">🏢</span> Empresa / Comercial</span>
+                        </button>
+                        <button class="q-opt w-full text-left p-5 bg-ink-950 border border-ink-700 rounded-xl hover:border-tech-cyan transition-colors flex justify-between items-center" onclick="finishQuiz('Condomínio')">
+                            <span class="font-space text-sm text-gray-200"><span class="text-xl mr-2">🏙️</span> Condomínio Residencial</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Result -->
+                <div id="qResult" class="quiz-step text-center py-6 mt-4 relative z-10">
+                    <div class="w-16 h-16 bg-tech-cyan/10 text-tech-cyan rounded-full flex items-center justify-center text-3xl mx-auto mb-6 shadow-[0_0_20px_rgba(0,208,255,0.3)]">
+                        <i class="ph-fill ph-check-circle"></i>
+                    </div>
+                    <h3 class="text-3xl font-bebas mb-2 text-white">DIAGNÓSTICO PRONTO</h3>
+                    <p class="text-gray-400 font-space text-sm mb-8">Processado com sucesso. Envie para avaliação técnica.</p>
+                    
+                    <div class="bg-ink-950 border border-ink-700 rounded-xl p-5 mb-8 inline-block text-left w-full shadow-inner">
+                        <div class="text-[10px] font-space text-tech-cyan uppercase tracking-widest mb-2">Resumo da Intervenção</div>
+                        <ul class="space-y-2 font-space text-xs text-gray-300">
+                            <li class="flex justify-between border-b border-ink-800 pb-2">
+                                <span class="text-gray-500">Veículo:</span> <strong id="resCategoria" class="text-white text-right"></strong>
+                            </li>
+                            <li class="flex justify-between border-b border-ink-800 pb-2">
+                                <span class="text-gray-500">Foco Principal:</span> <strong id="resFoco" class="text-white text-right"></strong>
+                            </li>
+                            <li class="flex justify-between">
+                                <span class="text-gray-500">Localização:</span> <strong id="resLocal" class="text-white text-right"></strong>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="flex flex-col gap-3 justify-center max-w-sm mx-auto">
+                        <!-- Botão WhatsApp Sólido Arredondado -->
+                        <button id="btnWAQuiz" class="animate-pulse-glow-green bg-wapp hover:bg-green-500 text-white px-8 py-4 rounded-full font-space font-bold text-xs tracking-widest transition-colors flex items-center justify-center gap-2">
+                            <i class="ph-fill ph-whatsapp text-lg"></i> ENVIAR PARA O CONSULTOR
+                        </button>
+                        <button onclick="restartQuiz()" class="text-gray-500 hover:text-white py-3 font-space text-xs tracking-widest transition-colors">
+                            <i class="ph-bold ph-arrow-counter-clockwise"></i> REFAZER
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Divider Angled -->
+    <div class="w-full bg-ink-900 leading-none">
+        <svg class="block w-full h-12" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <path d="M1200 0L0 0 0 120 1200 0z" class="fill-ink-950"></path>
+        </svg>
+    </div>
+
+    <!-- Dor & Solução (3D Flip Cards Coloridos & Click) | Texture: bg-grid -->
+    <section class="py-24 bg-ink-900 bg-grid relative border-b border-ink-800">
+        <div class="absolute inset-0 bg-ink-900/80 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-bebas text-4xl md:text-6xl mb-4 text-white">POR QUE ESCOLHER A <span class="text-tech-cyan">ENGENHARIA ESTÉTICA?</span></h2>
+                <p class="text-gray-400 font-space text-sm max-w-2xl mx-auto">Elevamos o padrão do mercado resolvendo as 3 maiores dores. <span class="text-tech-cyan font-bold">(Toque nos cards para virar)</span></p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Flip Card 1 -->
+                <div class="flip-card h-[400px] reveal delay-100" onclick="toggleFlip(event, this)">
+                    <div class="flip-card-inner">
+                        <!-- Front (Dor) - Com Alerta Vermelho -->
+                        <div class="flip-card-front bg-gradient-to-br from-red-950/60 to-ink-950 border border-red-900/50 p-8 flex flex-col items-center justify-center text-center shadow-lg">
+                            <div class="w-20 h-20 bg-red-950/50 text-red-500 rounded-2xl flex items-center justify-center text-4xl mb-6 border border-red-900 shadow-inner">
+                                <i class="ph-thin ph-clock-countdown"></i>
+                            </div>
+                            <h3 class="font-bebas text-3xl text-red-200 mb-4">Falta de Tempo?</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed decoration-ink-600">Ter que levar o carro, enfrentar trânsito caótico e aguardar horas em salas de espera impessoais.</p>
+                            <div class="mt-auto text-red-400 text-xs font-space tracking-widest animate-pulse flex items-center gap-2">
+                                <i class="ph-bold ph-hand-tap text-lg"></i> TOCAR PARA SOLUÇÃO
+                            </div>
+                        </div>
+                        <!-- Back (Solução) - Com Marca d'agua quadrada -->
+                        <div class="flip-card-back bg-ink-800 border-2 border-tech-cyan p-8 flex flex-col items-center justify-center text-center shadow-[0_0_30px_rgba(0,208,255,0.2)] overflow-hidden">
+                            <!-- Logo Watermark -->
+                            <div class="absolute inset-0 flex items-center justify-center opacity-10 pointer-events-none">
+                                <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774996681/Captura_de_tela_2026-03-31_193605_zhj8jy.png" class="w-48 object-contain" alt="">
+                            </div>
+                            
+                            <h3 class="font-bebas text-3xl text-tech-cyan mb-4 relative z-10">Atelier Delivery</h3>
+                            <p class="text-white text-sm leading-relaxed mb-8 relative z-10">Levamos toda a iluminação, maquinário silencioso e química avançada para a sua garagem. Sua única tarefa é nos entregar a chave.</p>
+                            <button onclick="openWAGeneral(); event.stopPropagation();" class="animate-pulse-glow-cyan w-full bg-tech-cyan text-ink-950 py-3 rounded-full font-space font-bold tracking-widest text-xs hover:bg-blue-400 transition-colors relative z-10">
+                                SOLUÇÃO PRIME
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flip Card 2 -->
+                <div class="flip-card h-[400px] reveal delay-200" onclick="toggleFlip(event, this)">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front bg-gradient-to-br from-red-950/60 to-ink-950 border border-red-900/50 p-8 flex flex-col items-center justify-center text-center shadow-lg">
+                            <div class="w-20 h-20 bg-red-950/50 text-red-500 rounded-2xl flex items-center justify-center text-4xl mb-6 border border-red-900 shadow-inner">
+                                <i class="ph-thin ph-warning-circle"></i>
+                            </div>
+                            <h3 class="font-bebas text-3xl text-red-200 mb-4">Medo de Danos?</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed decoration-ink-600">Lava-rápidos amadores que utilizam panos sujos, produtos excessivamente ácidos e causam micro-riscos severos.</p>
+                            <div class="mt-auto text-red-400 text-xs font-space tracking-widest animate-pulse flex items-center gap-2">
+                                <i class="ph-bold ph-hand-tap text-lg"></i> TOCAR PARA SOLUÇÃO
+                            </div>
+                        </div>
+                        <div class="flip-card-back bg-ink-800 border-2 border-tech-cyan p-8 flex flex-col items-center justify-center text-center shadow-[0_0_30px_rgba(0,208,255,0.2)] overflow-hidden">
+                            <div class="absolute inset-0 flex items-center justify-center opacity-10 pointer-events-none">
+                                <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774996681/Captura_de_tela_2026-03-31_193605_zhj8jy.png" class="w-48 object-contain" alt="">
+                            </div>
+                            <h3 class="font-bebas text-3xl text-tech-cyan mb-4 relative z-10">Segurança Extrema</h3>
+                            <p class="text-white text-sm leading-relaxed mb-8 relative z-10">Técnicos certificados. Utilizamos medição eletrónica de espessura de verniz, técnicas de 2 baldes e toalhas de microfibra premium.</p>
+                            <button onclick="openWAGeneral(); event.stopPropagation();" class="animate-pulse-glow-cyan w-full bg-tech-cyan text-ink-950 py-3 rounded-full font-space font-bold tracking-widest text-xs hover:bg-blue-400 transition-colors relative z-10">
+                                SOLUÇÃO PRIME
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flip Card 3 -->
+                <div class="flip-card h-[400px] reveal delay-300" onclick="toggleFlip(event, this)">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front bg-gradient-to-br from-red-950/60 to-ink-950 border border-red-900/50 p-8 flex flex-col items-center justify-center text-center shadow-lg">
+                            <div class="w-20 h-20 bg-red-950/50 text-red-500 rounded-2xl flex items-center justify-center text-4xl mb-6 border border-red-900 shadow-inner">
+                                <i class="ph-thin ph-trend-down"></i>
+                            </div>
+                            <h3 class="font-bebas text-3xl text-red-200 mb-4">Resultados Efêmeros?</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed decoration-ink-600">Brilho maquiado por produtos baratos que desaparece completamente após a primeira chuva ou lavagem simples.</p>
+                            <div class="mt-auto text-red-400 text-xs font-space tracking-widest animate-pulse flex items-center gap-2">
+                                <i class="ph-bold ph-hand-tap text-lg"></i> TOCAR PARA SOLUÇÃO
+                            </div>
+                        </div>
+                        <div class="flip-card-back bg-ink-800 border-2 border-tech-cyan p-8 flex flex-col items-center justify-center text-center shadow-[0_0_30px_rgba(0,208,255,0.2)] overflow-hidden">
+                            <div class="absolute inset-0 flex items-center justify-center opacity-10 pointer-events-none">
+                                <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774996681/Captura_de_tela_2026-03-31_193605_zhj8jy.png" class="w-48 object-contain" alt="">
+                            </div>
+                            <h3 class="font-bebas text-3xl text-tech-cyan mb-4 relative z-10">Preservação Definitiva</h3>
+                            <p class="text-white text-sm leading-relaxed mb-8 relative z-10">Aplicação de selantes e vitrificadores 9H reais, que criam um escudo cerâmico protegendo a pintura e garantindo brilho por anos.</p>
+                            <button onclick="openWAGeneral(); event.stopPropagation();" class="animate-pulse-glow-cyan w-full bg-tech-cyan text-ink-950 py-3 rounded-full font-space font-bold tracking-widest text-xs hover:bg-blue-400 transition-colors relative z-10">
+                                SOLUÇÃO PRIME
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROLLER 2: Divisor de Autoridade -->
+    <div class="bg-ink-950 flex overflow-hidden whitespace-nowrap py-6 border-b border-ink-800 relative">
+        <div class="animate-marquee-fast flex min-w-full shrink-0 items-center justify-around gap-12 px-6 font-bebas text-5xl md:text-6xl tracking-widest">
+            <span class="text-white">ENGENHARIA ESTÉTICA</span>
+            <span class="text-stroke">PROTEÇÃO CERÂMICA 9H</span>
+            <span class="text-white">ATENDIMENTO DELIVERY</span>
+            <span class="text-stroke">O ESTADO DA ARTE</span>
+        </div>
+        <div class="animate-marquee-fast flex min-w-full shrink-0 items-center justify-around gap-12 px-6 font-bebas text-5xl md:text-6xl tracking-widest" aria-hidden="true">
+            <span class="text-white">ENGENHARIA ESTÉTICA</span>
+            <span class="text-stroke">PROTEÇÃO CERÂMICA 9H</span>
+            <span class="text-white">ATENDIMENTO DELIVERY</span>
+            <span class="text-stroke">O ESTADO DA ARTE</span>
+        </div>
+    </div>
+
+    <!-- Tier Packages Section (Protocolos) | Texture: bg-carbon -->
+    <section id="protocolos" class="pt-24 bg-ink-950 bg-carbon relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="mb-12 text-center reveal">
+                <h2 class="font-bebas text-5xl text-white mb-2">PROTOCOLOS TÉCNICOS</h2>
+                <p class="text-gray-400 font-space text-sm">Adicione o nível de intervenção adequado ao veículo.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-6">
+                <!-- Prata -->
+                <div id="tier-prata" class="tier-card reveal delay-100 bg-ink-900 border border-ink-700 rounded-3xl p-8 flex flex-col transition-all duration-300 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-tier-silver/10 rounded-full blur-3xl group-hover:bg-tier-silver/20 transition-all pointer-events-none"></div>
+                    <div class="text-tier-silver font-space text-xs font-bold tracking-widest mb-4 flex items-center gap-2">
+                        <i class="ph-fill ph-medal text-lg"></i> PROTOCOLO PRATA
+                    </div>
+                    <h3 class="font-bebas text-4xl mb-2 text-white pointer-events-none">Manutenção & Brilho</h3>
+                    <p class="text-gray-400 text-sm h-12 mb-8 border-b border-ink-800 pb-4 pointer-events-none">Ideal para o cuidado periódico e assepsia profunda.</p>
+                    <ul class="space-y-4 font-space text-sm text-gray-300 mb-10 flex-grow pointer-events-none">
+                        <li class="flex items-start gap-3"><i class="ph-bold ph-check text-tier-silver mt-0.5"></i> Lavagem Técnica pH Neutro</li>
+                        <li class="flex items-start gap-3"><i class="ph-bold ph-check text-tier-silver mt-0.5"></i> Descontaminação Química</li>
+                        <li class="flex items-start gap-3"><i class="ph-bold ph-check text-tier-silver mt-0.5"></i> Aplicação de Cera Premium</li>
+                        <li class="flex items-start gap-3 text-gray-600"><i class="ph-bold ph-x mt-0.5"></i> Limpeza de Motor</li>
+                    </ul>
+                    <button onclick="toggleTier('Protocolo Prata', 'tier-prata')" class="tier-btn w-full bg-ink-950 hover:bg-ink-800 text-white border border-tier-silver/50 py-4 rounded-full font-space text-xs tracking-widest font-bold transition-colors">
+                        ADICIONAR AO ORÇAMENTO
+                    </button>
+                </div>
+
+                <!-- Ouro -->
+                <div id="tier-ouro" class="tier-card reveal delay-200 bg-ink-900 border border-ink-700 rounded-3xl p-8 flex flex-col transition-all duration-300 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-tier-gold/10 rounded-full blur-3xl group-hover:bg-tier-gold/20 transition-all pointer-events-none"></div>
+                    <div class="text-tier-gold font-space text-xs font-bold tracking-widest mb-4 flex items-center gap-2">
+                        <i class="ph-fill ph-medal text-lg"></i> PROTOCOLO OURO
+                    </div>
+                    <h3 class="font-bebas text-4xl mb-2 text-white pointer-events-none">Restauração Estética</h3>
+                    <p class="text-gray-400 text-sm h-12 mb-8 border-b border-ink-800 pb-4 pointer-events-none">Detalhamento minucioso de interiores e exteriores.</p>
+                    <ul class="space-y-4 font-space text-sm text-gray-300 mb-10 flex-grow pointer-events-none">
+                        <li class="flex items-start gap-3"><i class="ph-bold ph-plus text-tier-gold mt-0.5"></i> <span class="text-white font-bold">Tudo do Prata</span></li>
+                        <li class="flex items-start gap-3"><i class="ph-bold ph-check text-tier-gold mt-0.5"></i> Detalhamento de Motor a Seco</li>
+                        <li class="flex items-start gap-3"><i class="ph-bold ph-check text-tier-gold mt-0.5"></i> Condicionamento de Plásticos</li>
+                        <li class="flex items-start gap-3"><i class="ph-bold ph-check text-tier-gold mt-0.5"></i> Selante Sintético (Proteção UV)</li>
+                    </ul>
+                    <button onclick="toggleTier('Protocolo Ouro', 'tier-ouro')" class="tier-btn w-full bg-ink-950 hover:bg-ink-800 text-white border border-tier-gold/50 py-4 rounded-full font-space text-xs tracking-widest font-bold transition-colors">
+                        ADICIONAR AO ORÇAMENTO
+                    </button>
+                </div>
+
+                <!-- Diamante -->
+                <div id="tier-diamante" class="tier-card reveal delay-300 bg-ink-900 border border-ink-700 rounded-3xl p-8 flex flex-col transition-all duration-300 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-tier-diamond/10 rounded-full blur-3xl group-hover:bg-tier-diamond/20 transition-all pointer-events-none"></div>
+                    <div class="text-tier-diamond font-space text-xs font-bold tracking-widest mb-4 flex items-center gap-2">
+                        <i class="ph-fill ph-sketch-logo text-lg"></i> PROTOCOLO DIAMANTE
+                    </div>
+                    <h3 class="font-bebas text-4xl mb-2 text-white pointer-events-none">O Estado da Arte</h3>
+                    <p class="text-gray-400 text-sm h-12 mb-8 border-b border-ink-800 pb-4 pointer-events-none">Correção de pintura e proteção vitrificada 9H.</p>
+                    <ul class="space-y-4 font-space text-sm text-gray-300 mb-10 flex-grow pointer-events-none">
+                        <li class="flex items-start gap-3"><i class="ph-bold ph-plus text-tier-diamond mt-0.5"></i> <span class="text-white font-bold">Tudo do Ouro</span></li>
+                        <li class="flex items-start gap-3"><i class="ph-bold ph-check text-tier-diamond mt-0.5"></i> Correção Técnica de Pintura</li>
+                        <li class="flex items-start gap-3"><i class="ph-bold ph-check text-tier-diamond mt-0.5"></i> Vitrificação Cerâmica 9H</li>
+                        <li class="flex items-start gap-3"><i class="ph-bold ph-check text-tier-diamond mt-0.5"></i> Revitalização de Couro/Alcantara</li>
+                    </ul>
+                    <button onclick="toggleTier('Protocolo Diamante', 'tier-diamante')" class="tier-btn w-full bg-ink-950 hover:bg-ink-800 text-white border border-tier-diamond/50 py-4 rounded-full font-space text-xs tracking-widest font-bold transition-colors">
+                        ADICIONAR AO ORÇAMENTO
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instrução de Ação Separadora -->
+    <div class="w-full text-center py-16 bg-ink-950 bg-carbon">
+        <div class="inline-flex items-center gap-2 animate-pulse-glow-cyan bg-tech-cyan/10 border border-tech-cyan text-tech-cyan px-8 py-3 rounded-full text-xs font-space tracking-[0.2em] shadow-[0_0_20px_rgba(0,208,255,0.2)]">
+            <i class="ph-bold ph-hand-tap text-xl"></i> SELECIONE AS OPÇÕES ACIMA OU ABAIXO PARA ACIONAR O ORÇAMENTO
+        </div>
+    </div>
+
+    <!-- Upsell / Especificidades | Texture: bg-dots -->
+    <section id="especificidades" class="pb-24 pt-8 bg-ink-950 bg-dots relative border-b border-ink-800 overflow-hidden">
+        <div class="max-w-5xl mx-auto px-6 text-center reveal relative z-10">
+            <h2 class="font-bebas text-4xl mb-4 text-white">ESPECIFICIDADES (A LA CARTE)</h2>
+            <p class="text-gray-400 font-space text-sm mb-12">Adicione correções pontuais e tratamentos específicos avulsos.</p>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <!-- Ícones com cores vibrantes -->
+                <button onclick="toggleAddon(this, 'Cristalização de Vidros')" class="addon-pill p-6 border border-ink-700 rounded-3xl bg-ink-900 text-center hover:bg-ink-800 group relative overflow-hidden shadow-lg hover:shadow-[0_0_20px_rgba(0,208,255,0.3)]">
+                    <i class="ph-thin ph-drop text-5xl mb-4 text-blue-400 group-hover:text-tech-cyan transition-colors mx-auto block"></i>
+                    <span class="font-space text-sm font-bold text-white group-hover:text-tech-cyan transition-colors">Vidros</span>
+                    <span class="block text-[10px] text-gray-500 mt-2 uppercase tracking-widest">Repelência</span>
+                </button>
+                <button onclick="toggleAddon(this, 'Proteção Cerâmica de Rodas')" class="addon-pill p-6 border border-ink-700 rounded-3xl bg-ink-900 text-center hover:bg-ink-800 group relative overflow-hidden shadow-lg hover:shadow-[0_0_20px_rgba(234,179,8,0.3)]">
+                    <i class="ph-thin ph-steering-wheel text-5xl mb-4 text-yellow-400 group-hover:text-yellow-300 transition-colors mx-auto block"></i>
+                    <span class="font-space text-sm font-bold text-white group-hover:text-yellow-400 transition-colors">Rodas</span>
+                    <span class="block text-[10px] text-gray-500 mt-2 uppercase tracking-widest">Proteção 9H</span>
+                </button>
+                <button onclick="toggleAddon(this, 'Hidratação de Couros')" class="addon-pill p-6 border border-ink-700 rounded-3xl bg-ink-900 text-center hover:bg-ink-800 group relative overflow-hidden shadow-lg hover:shadow-[0_0_20px_rgba(249,115,22,0.3)]">
+                    <i class="ph-thin ph-armchair text-5xl mb-4 text-orange-400 group-hover:text-orange-300 transition-colors mx-auto block"></i>
+                    <span class="font-space text-sm font-bold text-white group-hover:text-orange-400 transition-colors">Couro</span>
+                    <span class="block text-[10px] text-gray-500 mt-2 uppercase tracking-widest">Nutrição</span>
+                </button>
+                <button onclick="toggleAddon(this, 'Restauração de Faróis')" class="addon-pill p-6 border border-ink-700 rounded-3xl bg-ink-900 text-center hover:bg-ink-800 group relative overflow-hidden shadow-lg hover:shadow-[0_0_20px_rgba(168,85,247,0.3)]">
+                    <i class="ph-thin ph-headlights text-5xl mb-4 text-purple-400 group-hover:text-purple-300 transition-colors mx-auto block"></i>
+                    <span class="font-space text-sm font-bold text-white group-hover:text-purple-400 transition-colors">Faróis</span>
+                    <span class="block text-[10px] text-gray-500 mt-2 uppercase tracking-widest">Restauração</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof (Infinite Marquee) & Stats | Texture: bg-grid -->
+    <section id="prova-social" class="pt-24 bg-ink-900 bg-grid border-b border-ink-800 overflow-hidden relative">
+        <div class="absolute inset-0 bg-ink-900/80 pointer-events-none"></div>
+
+        <div class="relative z-10">
+            <h2 class="font-bebas text-4xl text-center text-white mb-2 reveal">QUEM EXIGE O MELHOR, APROVA.</h2>
+            <p class="text-gray-400 font-space text-sm text-center mb-10 reveal">A confiança de proprietários exigentes pelo Rio de Janeiro.</p>
+            
+            <!-- Fictional Stats -->
+            <div class="grid grid-cols-3 gap-4 mb-12 text-center border-y border-ink-800 py-8 bg-ink-950/60 stat-group reveal">
+                <div>
+                    <h4 class="font-bebas text-3xl md:text-5xl text-tech-cyan mb-1 drop-shadow-[0_0_15px_rgba(0,208,255,0.4)] flex justify-center items-end">
+                        <span class="stat-counter" data-target="1250">0</span><span class="text-2xl mb-1 ml-1">+</span>
+                    </h4>
+                    <p class="font-space text-[10px] md:text-xs text-gray-400 uppercase tracking-widest">Serviços Executados</p>
+                </div>
+                <div class="border-x border-ink-800">
+                    <h4 class="font-bebas text-3xl md:text-5xl text-tech-cyan mb-1 drop-shadow-[0_0_15px_rgba(0,208,255,0.4)]">
+                        <span class="stat-counter" data-target="22">0</span>
+                    </h4>
+                    <p class="font-space text-[10px] md:text-xs text-gray-400 uppercase tracking-widest">Municípios Atendidos</p>
+                </div>
+                <div>
+                    <h4 class="font-bebas text-3xl md:text-5xl text-tech-cyan mb-1 flex items-center justify-center gap-2 drop-shadow-[0_0_15px_rgba(0,208,255,0.4)]">
+                        <span class="stat-counter-float" data-target="5.0">0.0</span>
+                    </h4>
+                    <p class="font-space text-[10px] md:text-xs text-gray-400 uppercase tracking-widest">Satisfação Google</p>
+                </div>
+            </div>
+
+            <!-- Infinite Marquee Container for Cards -->
+            <div class="flex overflow-hidden whitespace-nowrap py-4 mb-12 relative group reveal">
+                <!-- Fade Edges -->
+                <div class="absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-ink-900 to-transparent z-10"></div>
+                <div class="absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-ink-900 to-transparent z-10"></div>
+                
+                <div class="animate-marquee-cards flex min-w-full shrink-0 gap-6 px-3 group-hover:[animation-play-state:paused]">
+                    
+                    <div class="bg-ink-950 border border-ink-700 p-8 rounded-3xl w-[380px] shadow-lg flex-shrink-0 whitespace-normal">
+                        <!-- Google e Estrelas -->
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex text-yellow-400 text-lg gap-1"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+                            <div class="bg-gray-800/50 p-1.5 rounded-full"><i class="ph-bold ph-google-logo text-white text-lg"></i></div>
+                        </div>
+                        <p class="font-space text-sm text-gray-300 leading-relaxed pointer-events-none">"Serviço impecável. Vieram até o condomínio na Barra. O vitrificador no meu carro ficou perfeito. Trabalho de mestre."</p>
+                        <p class="font-bold text-white text-xs mt-6 uppercase tracking-widest">— Marcelo T. <span class="text-tech-cyan/50 block mt-1">(Barra da Tijuca)</span></p>
+                    </div>
+                    
+                    <div class="bg-ink-950 border border-ink-700 p-8 rounded-3xl w-[380px] shadow-lg flex-shrink-0 whitespace-normal">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex text-yellow-400 text-lg gap-1"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+                            <div class="bg-gray-800/50 p-1.5 rounded-full"><i class="ph-bold ph-google-logo text-white text-lg"></i></div>
+                        </div>
+                        <p class="font-space text-sm text-gray-300 leading-relaxed pointer-events-none">"Revitalizaram o couro claro do meu SUV. Parecia que tinha saído da loja novamente. Muito cuidado nos detalhes."</p>
+                        <p class="font-bold text-white text-xs mt-6 uppercase tracking-widest">— Camila S. <span class="text-tech-cyan/50 block mt-1">(Leblon)</span></p>
+                    </div>
+
+                    <div class="bg-ink-950 border border-ink-700 p-8 rounded-3xl w-[380px] shadow-lg flex-shrink-0 whitespace-normal">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex text-yellow-400 text-lg gap-1"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+                            <div class="bg-gray-800/50 p-1.5 rounded-full"><i class="ph-bold ph-google-logo text-white text-lg"></i></div>
+                        </div>
+                        <p class="font-space text-sm text-gray-300 leading-relaxed pointer-events-none">"O nível de detalhamento nas frestas é absurdo. Eles não lavam carro, eles fazem engenharia estética. Recomendo para todos."</p>
+                        <p class="font-bold text-white text-xs mt-6 uppercase tracking-widest">— Rodrigo F. <span class="text-tech-cyan/50 block mt-1">(Recreio)</span></p>
+                    </div>
+
+                    <div class="bg-ink-950 border border-ink-700 p-8 rounded-3xl w-[380px] shadow-lg flex-shrink-0 whitespace-normal">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex text-yellow-400 text-lg gap-1"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+                            <div class="bg-gray-800/50 p-1.5 rounded-full"><i class="ph-bold ph-google-logo text-white text-lg"></i></div>
+                        </div>
+                        <p class="font-space text-sm text-gray-300 leading-relaxed pointer-events-none">"Gostei muito da praticidade de virem até o meu prédio. O motor do meu carro ficou parecendo zero km sem usar água."</p>
+                        <p class="font-bold text-white text-xs mt-6 uppercase tracking-widest">— Felipe M. <span class="text-tech-cyan/50 block mt-1">(Copacabana)</span></p>
+                    </div>
+
+                    <div class="bg-ink-950 border border-ink-700 p-8 rounded-3xl w-[380px] shadow-lg flex-shrink-0 whitespace-normal">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex text-yellow-400 text-lg gap-1"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+                            <div class="bg-gray-800/50 p-1.5 rounded-full"><i class="ph-bold ph-google-logo text-white text-lg"></i></div>
+                        </div>
+                        <p class="font-space text-sm text-gray-300 leading-relaxed pointer-events-none">"O polimento removeu anos de marcas de lavagens erradas. A cor original voltou com uma profundidade impressionante."</p>
+                        <p class="font-bold text-white text-xs mt-6 uppercase tracking-widest">— Thiago R. <span class="text-tech-cyan/50 block mt-1">(Tijuca)</span></p>
+                    </div>
+                </div>
+
+                <!-- Duplicated for infinite effect -->
+                <div class="animate-marquee-cards flex min-w-full shrink-0 gap-6 px-3 group-hover:[animation-play-state:paused]" aria-hidden="true">
+                    <!-- Mesmos cards duplicados para rolagem suave -->
+                    <div class="bg-ink-950 border border-ink-700 p-8 rounded-3xl w-[380px] shadow-lg flex-shrink-0 whitespace-normal">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex text-yellow-400 text-lg gap-1"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+                            <div class="bg-gray-800/50 p-1.5 rounded-full"><i class="ph-bold ph-google-logo text-white text-lg"></i></div>
+                        </div>
+                        <p class="font-space text-sm text-gray-300 leading-relaxed pointer-events-none">"Serviço impecável. Vieram até o condomínio na Barra. O vitrificador no meu carro ficou perfeito. Trabalho de mestre."</p>
+                        <p class="font-bold text-white text-xs mt-6 uppercase tracking-widest">— Marcelo T. <span class="text-tech-cyan/50 block mt-1">(Barra da Tijuca)</span></p>
+                    </div>
+                    
+                    <div class="bg-ink-950 border border-ink-700 p-8 rounded-3xl w-[380px] shadow-lg flex-shrink-0 whitespace-normal">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex text-yellow-400 text-lg gap-1"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+                            <div class="bg-gray-800/50 p-1.5 rounded-full"><i class="ph-bold ph-google-logo text-white text-lg"></i></div>
+                        </div>
+                        <p class="font-space text-sm text-gray-300 leading-relaxed pointer-events-none">"Revitalizaram o couro claro do meu SUV. Parecia que tinha saído da loja novamente. Muito cuidado nos detalhes."</p>
+                        <p class="font-bold text-white text-xs mt-6 uppercase tracking-widest">— Camila S. <span class="text-tech-cyan/50 block mt-1">(Leblon)</span></p>
+                    </div>
+
+                    <div class="bg-ink-950 border border-ink-700 p-8 rounded-3xl w-[380px] shadow-lg flex-shrink-0 whitespace-normal">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex text-yellow-400 text-lg gap-1"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+                            <div class="bg-gray-800/50 p-1.5 rounded-full"><i class="ph-bold ph-google-logo text-white text-lg"></i></div>
+                        </div>
+                        <p class="font-space text-sm text-gray-300 leading-relaxed pointer-events-none">"O nível de detalhamento nas frestas é absurdo. Eles não lavam carro, eles fazem engenharia estética. Recomendo para todos."</p>
+                        <p class="font-bold text-white text-xs mt-6 uppercase tracking-widest">— Rodrigo F. <span class="text-tech-cyan/50 block mt-1">(Recreio)</span></p>
+                    </div>
+
+                    <div class="bg-ink-950 border border-ink-700 p-8 rounded-3xl w-[380px] shadow-lg flex-shrink-0 whitespace-normal">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex text-yellow-400 text-lg gap-1"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+                            <div class="bg-gray-800/50 p-1.5 rounded-full"><i class="ph-bold ph-google-logo text-white text-lg"></i></div>
+                        </div>
+                        <p class="font-space text-sm text-gray-300 leading-relaxed pointer-events-none">"Gostei muito da praticidade de virem até o meu prédio. O motor do meu carro ficou parecendo zero km sem usar água."</p>
+                        <p class="font-bold text-white text-xs mt-6 uppercase tracking-widest">— Felipe M. <span class="text-tech-cyan/50 block mt-1">(Copacabana)</span></p>
+                    </div>
+
+                    <div class="bg-ink-950 border border-ink-700 p-8 rounded-3xl w-[380px] shadow-lg flex-shrink-0 whitespace-normal">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex text-yellow-400 text-lg gap-1"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+                            <div class="bg-gray-800/50 p-1.5 rounded-full"><i class="ph-bold ph-google-logo text-white text-lg"></i></div>
+                        </div>
+                        <p class="font-space text-sm text-gray-300 leading-relaxed pointer-events-none">"O polimento removeu anos de marcas de lavagens erradas. A cor original voltou com uma profundidade impressionante."</p>
+                        <p class="font-bold text-white text-xs mt-6 uppercase tracking-widest">— Thiago R. <span class="text-tech-cyan/50 block mt-1">(Tijuca)</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Territory Map Logic -->
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center relative z-10 pb-20">
+            <!-- Map Info -->
+            <div class="reveal">
+                <div class="inline-flex items-center gap-2 text-tech-cyan font-space text-xs tracking-widest font-bold mb-4 uppercase">
+                    <span class="w-2 h-2 rounded-full bg-tech-cyan animate-pulse"></span>
+                    Cobertura Ativa
+                </div>
+                <h2 class="font-bebas text-5xl mb-4 text-white">O ATELIER VAI ATÉ VOCÊ.</h2>
+                <p class="text-gray-400 font-space text-sm leading-relaxed mb-6">
+                    Temos atendimento prioritário e focado em <strong class="text-white">Barra da Tijuca, Recreio e Zona Sul</strong>, mas nossa equipe móvel <strong class="text-white">atende todo o Rio de Janeiro</strong> com a mesma excelência.
+                </p>
+                
+                <div class="bg-ink-950 border border-ink-800 rounded-xl p-5 mb-8 flex items-center gap-4 shadow-inner">
+                    <i class="ph-thin ph-clock text-3xl text-tech-cyan"></i>
+                    <div>
+                        <p class="text-white font-bold text-sm">Horário de Funcionamento</p>
+                        <p class="text-gray-500 font-space text-xs mt-1">Segunda a Sábado: 08h às 18h (Agendamento Prévio)</p>
+                    </div>
+                </div>
+
+                <!-- Restore Map CTA -->
+                <div class="flex flex-col sm:flex-row gap-4 mt-6">
+                    <button onclick="openWAGeneral()" class="animate-pulse-glow-cyan bg-tech-cyan hover:bg-blue-400 text-ink-950 px-8 py-4 rounded-full font-space text-xs tracking-widest font-bold transition-colors flex justify-center items-center gap-2">
+                        <i class="ph-bold ph-calendar-plus text-lg"></i> CONSULTAR DISPONIBILIDADE
+                    </button>
+                </div>
+            </div>
+
+            <!-- Google Maps Embed -->
+            <div class="relative h-[400px] bg-ink-900 border border-ink-700 rounded-3xl overflow-hidden shadow-[0_0_40px_rgba(0,208,255,0.15)] p-2 reveal delay-100">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d235222.09176375088!2d-43.513467971764724!3d-22.89885871183184!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9bde559108a05b%3A0x50dc426c672fd24e!2sRio%20de%20Janeiro%2C%20RJ!5e0!3m2!1spt-BR!2sbr!4v1711915012345!5m2!1spt-BR!2sbr" width="100%" height="100%" style="border:0; border-radius: 1.25rem;" class="map-dark pointer-events-none" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                <div class="absolute inset-0 pointer-events-none rounded-3xl bg-gradient-to-tr from-ink-900/80 via-transparent to-tech-blue/10"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final Offer -->
+    <section class="py-32 bg-ink-950 text-center relative border-b border-ink-800 overflow-hidden">
+        
+        <!-- ROLLER 3: Fundo Inclinado -->
+        <div class="absolute top-1/2 left-0 w-full -translate-y-1/2 -rotate-3 scale-110 bg-tech-cyan/5 border-y border-tech-cyan/20 flex overflow-hidden whitespace-nowrap py-6 z-0 pointer-events-none">
+            <div class="animate-marquee-slow flex min-w-full shrink-0 items-center justify-around gap-12 px-6 font-space text-xl tracking-[0.3em] font-bold text-tech-cyan/20 uppercase">
+                <span>O Padrão Prime Wash RJ</span> • 
+                <span>Exclusividade e Preservação</span> • 
+                <span>Seu Investimento Protegido</span> • 
+            </div>
+            <div class="animate-marquee-slow flex min-w-full shrink-0 items-center justify-around gap-12 px-6 font-space text-xl tracking-[0.3em] font-bold text-tech-cyan/20 uppercase" aria-hidden="true">
+                <span>O Padrão Prime Wash RJ</span> • 
+                <span>Exclusividade e Preservação</span> • 
+                <span>Seu Investimento Protegido</span> • 
+            </div>
+        </div>
+
+        <!-- Background Glow -->
+        <div class="absolute inset-0 flex justify-center items-center pointer-events-none z-0">
+            <div class="w-[800px] h-[400px] bg-wapp rounded-[100%] blur-[150px] opacity-[0.08]"></div>
+        </div>
+        
+        <div class="max-w-3xl mx-auto px-6 relative z-10 reveal">
+            <h2 class="font-bebas text-5xl md:text-7xl mb-6 text-white drop-shadow-lg">SUA GARAGEM MERECE O PADRÃO PRIME WASH RJ.</h2>
+            <p class="text-gray-400 font-space text-sm mb-12 max-w-xl mx-auto">
+                Garanta a integridade e a valorização do seu investimento. Vagas limitadas por semana devido à alta exigência dos nossos protocolos.
+            </p>
+            
+            <div class="flex flex-col items-center gap-6">
+                <!-- Animated Green CTA Solid -->
+                <button onclick="openWAGeneral()" class="animate-pulse-glow-green bg-wapp text-white px-10 py-5 rounded-full font-space font-bold tracking-widest text-sm hover:bg-green-500 transition-colors flex items-center justify-center gap-3">
+                    <i class="ph-fill ph-whatsapp text-2xl"></i> AGENDAR ATENDIMENTO AGORA
+                </button>
+                
+                <p class="text-gray-500 font-space text-[10px] tracking-widest uppercase">Atendimento humanizado e imediato.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer de Autoridade -->
+    <footer class="bg-ink-950 pt-20 pb-12 relative z-20 border-t border-ink-800">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+            <!-- Col 1: Brand (Apenas Logo sem texto Prime Wash) -->
+            <div class="col-span-1 md:col-span-2">
+                <div class="mb-6">
+                    <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774999103/PRIME_Wash_RJ_-_Mockup_130326_3_1_glfdj2.png" class="w-40 object-contain drop-shadow-[0_0_15px_rgba(0,208,255,0.1)]" alt="Prime Wash">
+                </div>
+                <p class="text-gray-400 font-space text-xs leading-relaxed max-w-sm mb-6">
+                    A referência carioca em engenharia estética automotiva delivery. Protocolos de alta performance, química de nível internacional e respeito ao seu ativo mais valioso.
+                </p>
+            </div>
+            
+            <!-- Col 2: Shortcuts -->
+            <div>
+                <h4 class="font-bebas text-xl text-white mb-4 tracking-widest">Navegação</h4>
+                <ul class="space-y-3 font-space text-xs text-gray-500">
+                    <li><a href="#quem-somos" class="hover:text-tech-cyan transition-colors">O Atelier</a></li>
+                    <li><a href="#protocolos" class="hover:text-tech-cyan transition-colors">Protocolos Técnicos</a></li>
+                    <li><a href="#especificidades" class="hover:text-tech-cyan transition-colors">Especificidades</a></li>
+                    <li><a href="#diagnostico" class="hover:text-tech-cyan transition-colors">Diagnóstico Online</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 3: Contact & Security -->
+            <div>
+                <h4 class="font-bebas text-xl text-white mb-4 tracking-widest">Segurança & Trust</h4>
+                <div class="flex items-center gap-3 mb-6">
+                    <i class="ph-fill ph-lock-key text-2xl text-gray-400"></i>
+                    <i class="ph-fill ph-shield-check text-2xl text-gray-400"></i>
+                    <i class="ph-fill ph-certificate text-2xl text-gray-400"></i>
+                </div>
+                <p class="text-gray-500 font-space text-[10px] uppercase tracking-widest">
+                    Ambiente 100% Seguro.
+                    <br>Técnicos Certificados.
+                </p>
+            </div>
+        </div>
+
+        <div class="text-center border-t border-ink-900 pt-8">
+            <p class="font-space text-[10px] text-gray-600 tracking-[0.2em] uppercase mb-2">Engenharia Estética • Rio de Janeiro, RJ</p>
+            <p class="text-gray-800 text-xs font-space">&copy; 2026 Prime Wash RJ. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Fixed Floating Social Buttons (Right) -->
+    <div class="fixed bottom-6 right-6 z-40 flex flex-col gap-3">
+        <a href="https://instagram.com/primewashrj" target="_blank" class="bg-insta text-white w-12 h-12 rounded-full flex items-center justify-center text-2xl shadow-[0_0_20px_rgba(236,72,153,0.3)] hover:scale-110 transition-transform">
+            <i class="ph-fill ph-instagram-logo"></i>
+        </a>
+        <a href="javascript:void(0)" onclick="openWAGeneral()" class="animate-pulse-glow-green bg-wapp text-white w-12 h-12 rounded-full flex items-center justify-center text-2xl hover:scale-110 transition-transform">
+            <i class="ph-fill ph-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- Floating Addon Cart (Center Bottom) -->
+    <div id="addonBar" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-ink-950/95 backdrop-blur-md border border-tech-cyan/50 shadow-[0_0_40px_rgba(0,208,255,0.4)] rounded-full px-6 py-3 flex items-center gap-6 w-max max-w-[85vw]">
+        <div class="text-xs font-space tracking-widest flex items-center gap-2 text-gray-300">
+            <i class="ph-bold ph-shopping-cart text-tech-cyan text-lg"></i>
+            <span id="cartDesc" class="text-white font-bold text-xs">0 Itens</span>
+        </div>
+        <button onclick="handleUpsellSubmit()" class="animate-pulse-glow-cyan bg-tech-cyan hover:bg-blue-400 text-ink-950 px-5 py-2.5 rounded-full font-space font-bold text-xs tracking-widest transition-colors flex items-center gap-2 whitespace-nowrap">
+            SOLICITAR <i class="ph-bold ph-arrow-right"></i>
+        </button>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        const phone_number = "5521999999999"; 
+
+        // --- PRELOADER & REVEAL ANIMATIONS ---
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('preloader').classList.add('fade-out');
+                document.getElementById('bodyEl').classList.remove('overflow-hidden');
+                initReveal(); 
+            }, 1800);
+        });
+        
+        function initReveal() {
+            const revealElements = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if(entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            revealElements.forEach(el => observer.observe(el));
+        }
+
+        // --- MENU SIDEBAR ---
+        function toggleMenu() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('open');
+        }
+
+        // --- FLIP CARDS LOGIC ---
+        function toggleFlip(event, element) {
+            if(event.target.tagName.toLowerCase() === 'button' || event.target.closest('button')) {
+                return;
+            }
+            element.querySelector('.flip-card-inner').classList.toggle('is-flipped');
+        }
+
+        // --- ANIMATED COUNTERS ---
+        document.addEventListener("DOMContentLoaded", () => {
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const group = entry.target;
+                        
+                        const counters = group.querySelectorAll('.stat-counter');
+                        counters.forEach(counter => {
+                            const target = +counter.getAttribute('data-target');
+                            const step = target / 50; 
+                            let current = 0;
+                            const update = () => {
+                                current += step;
+                                if(current < target) {
+                                    counter.innerText = Math.ceil(current);
+                                    requestAnimationFrame(update);
+                                } else {
+                                    counter.innerText = target;
+                                }
+                            };
+                            update();
+                        });
+
+                        const countersFloat = group.querySelectorAll('.stat-counter-float');
+                        countersFloat.forEach(counter => {
+                            const target = parseFloat(counter.getAttribute('data-target'));
+                            const step = target / 50;
+                            let current = 0;
+                            const update = () => {
+                                current += step;
+                                if(current < target) {
+                                    counter.innerText = current.toFixed(1);
+                                    requestAnimationFrame(update);
+                                } else {
+                                    counter.innerText = target.toFixed(1);
+                                }
+                            };
+                            update();
+                        });
+
+                        // Para o observer apenas para este grupo (permite multiplos conteudos em scroll)
+                        obs.unobserve(group); 
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            // Seleciona todos os containers de estatística para disparar ao longo da rolagem
+            const statContainers = document.querySelectorAll('#stats-container, .stat-group');
+            statContainers.forEach(container => observer.observe(container));
+        });
+
+        // --- CART LOGIC (PROTOCOLOS + ADDONS) ---
+        let selectedTier = null;
+        let selectedAddons = new Set();
+        let toastTimeout;
+
+        function toggleTier(tierName, cardId) {
+            if (selectedTier === tierName) {
+                selectedTier = null;
+                document.getElementById(cardId).classList.remove('selected');
+            } else {
+                document.querySelectorAll('.tier-card').forEach(c => c.classList.remove('selected'));
+                selectedTier = tierName;
+                document.getElementById(cardId).classList.add('selected');
+            }
+            updateCartUI();
+        }
+
+        function toggleAddon(el, addonName) {
+            el.classList.toggle('on');
+            if (el.classList.contains('on')) {
+                selectedAddons.add(addonName);
+            } else {
+                selectedAddons.delete(addonName);
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            let bar = document.getElementById('addonBar');
+            let desc = document.getElementById('cartDesc');
+            
+            let tierText = selectedTier ? '1 Protocolo' : '';
+            let addonCount = selectedAddons.size;
+            let addonText = addonCount > 0 ? `${addonCount} Extra${addonCount>1?'s':''}` : '';
+
+            let finalArr = [];
+            if(tierText) finalArr.push(tierText);
+            if(addonText) finalArr.push(addonText);
+
+            if (finalArr.length > 0) {
+                desc.textContent = finalArr.join(' + ');
+                bar.classList.add('show');
+            } else {
+                bar.classList.remove('show');
+            }
+        }
+
+        function handleUpsellSubmit() {
+            showToast();
+            setTimeout(() => {
+                let msgArr = [];
+                if(selectedTier) msgArr.push(`*${selectedTier}*`);
+                if(selectedAddons.size > 0) {
+                    msgArr.push(`Extras: *${Array.from(selectedAddons).join(', ')}*`);
+                }
+                let msg = `Olá! Gostaria de um orçamento para os seguintes itens que selecionei no site:\n\n${msgArr.join('\n')}`;
+                openWA(msg);
+            }, 1800);
+        }
+
+        function showToast() {
+            const toast = document.getElementById('toast');
+            clearTimeout(toastTimeout);
+            
+            toast.classList.remove('opacity-0', 'pointer-events-none', '-translate-y-8');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'pointer-events-none', '-translate-y-8');
+            }, 3000);
+        }
+
+        // --- QUIZ LOGIC (DIAGNÓSTICO TÉCNICO) ---
+        let answers = { categoria: '', foco: '', local: '' };
+
+        function nextStep(currentId, nextId, key, value) {
+            if(key) answers[key] = value;
+            
+            const currentStepEl = document.getElementById(currentId);
+            currentStepEl.querySelectorAll('.q-opt').forEach(opt => opt.classList.remove('chosen'));
+            event.currentTarget.classList.add('chosen');
+
+            setTimeout(() => {
+                currentStepEl.classList.remove('active');
+                document.getElementById(nextId).classList.add('active');
+                updateProgress(nextId);
+            }, 300);
+        }
+
+        function prevStep(currentId, prevId) {
+            document.getElementById(currentId).classList.remove('active');
+            document.getElementById(prevId).classList.add('active');
+            updateProgress(prevId);
+        }
+
+        function updateProgress(stepId) {
+            let pct = '33%';
+            if (stepId === 'qStep2') pct = '66%';
+            if (stepId === 'qStep3') pct = '90%';
+            if (stepId === 'qResult') pct = '100%';
+            document.getElementById('qProgress').style.width = pct;
+        }
+
+        function finishQuiz(localValue) {
+            answers.local = localValue;
+            event.currentTarget.classList.add('chosen');
+
+            setTimeout(() => {
+                document.getElementById('qStep3').classList.remove('active');
+                document.getElementById('qResult').classList.add('active');
+                updateProgress('qResult');
+                
+                document.getElementById('resCategoria').textContent = answers.categoria;
+                document.getElementById('resFoco').textContent = answers.foco;
+                document.getElementById('resLocal').textContent = answers.local;
+
+                let waMsg = `*NOVO DIAGNÓSTICO TÉCNICO*\n\nVeículo: ${answers.categoria}\nFoco: ${answers.foco}\nLocal: ${answers.local}\n\nGostaria de falar com um consultor para avançarmos.`;
+                
+                document.getElementById('btnWAQuiz').onclick = function() {
+                    openWA(waMsg);
+                };
+            }, 300);
+        }
+
+        function restartQuiz() {
+            answers = { categoria: '', foco: '', local: '' };
+            document.getElementById('qResult').classList.remove('active');
+            document.querySelectorAll('.q-opt').forEach(o => o.classList.remove('chosen'));
+            document.getElementById('qStep1').classList.add('active');
+            document.getElementById('qProgress').style.width = '33%';
+        }
+
+        // --- GENERAL HELPERS ---
+        function openWAGeneral() {
+            let msg = "Olá, Prime Wash! Gostaria de agendar uma avaliação técnica para o meu veículo.";
+            openWA(msg);
+        }
+
+        function openWA(msg) {
+            var encodedMsg = encodeURIComponent(msg);
+            var url = `https://wa.me/${phone_number}?text=${encodedMsg}`;
+            window.open(url, '_blank');
+        }
+
+    </script>
+</body>
+</html>
