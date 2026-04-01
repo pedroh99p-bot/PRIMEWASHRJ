@@ -178,9 +178,9 @@
             transform: translateY(-5px);
         }
 
-        /* Floating Elements */
-        #addonBar { transform: translateY(150%); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
-        #addonBar.show { transform: translateY(0); }
+        /* Floating Elements - AddonBar otimizado para o TOP */
+        #addonBar { transform: translateY(-150%); opacity: 0; pointer-events: none; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        #addonBar.show { transform: translateY(0); opacity: 1; pointer-events: auto; }
         #preloader { transition: opacity 0.5s ease; }
         #preloader.fade-out { opacity: 0; pointer-events: none; }
         .text-stroke { -webkit-text-stroke: 1px #00d0ff; color: transparent; }
@@ -267,6 +267,18 @@
         </div>
     </nav>
 
+    <!-- Floating Addon Cart (TOP - Próximo a Navbar) -->
+    <!-- Ajustado para w-[90vw] com flex flex-wrap/justify-between para garantir visibilidade do CTA -->
+    <div id="addonBar" class="fixed top-24 left-1/2 -translate-x-1/2 z-[80] bg-ink-950/95 backdrop-blur-md border border-tech-cyan/50 shadow-[0_0_40px_rgba(0,208,255,0.4)] rounded-2xl px-4 py-3 flex items-center justify-between gap-3 w-[90vw] max-w-md">
+        <div class="text-xs font-space tracking-widest flex items-center gap-2 text-gray-300 truncate">
+            <i class="ph-bold ph-shopping-cart text-tech-cyan text-lg shrink-0"></i>
+            <span id="cartDesc" class="text-white font-bold text-[10px] sm:text-xs truncate">0 Itens</span>
+        </div>
+        <button onclick="handleUpsellSubmit()" class="animate-pulse-glow-cyan bg-tech-cyan hover:bg-blue-400 text-ink-950 px-4 py-2 rounded-xl font-space font-bold text-[10px] sm:text-xs tracking-widest transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0">
+            SOLICITAR <i class="ph-bold ph-arrow-right"></i>
+        </button>
+    </div>
+
     <!-- Hero Section -->
     <header class="relative pt-24 pb-32 lg:pt-36 lg:pb-40 bg-carbon overflow-hidden">
         <!-- Logo Quadrada Watermark Otimizada (Mais visível e pulsante) -->
@@ -332,15 +344,19 @@
                 </div>
             </div>
             
-            <!-- Video Container com Interação de Áudio -->
+            <!-- Video Container com Interação de Áudio e Camada de Segurança -->
             <div class="relative reveal delay-100 flex justify-center lg:justify-end">
                 <div class="absolute inset-0 bg-tech-cyan/20 blur-[80px] rounded-full transform scale-90"></div>
-                <!-- Clicar no video liga/desliga o som -->
-                <div onclick="toggleVideoMute()" class="relative z-10 rounded-[2.5rem] overflow-hidden border border-ink-700 shadow-[0_0_50px_rgba(0,208,255,0.2)] bg-ink-900 aspect-[4/5] w-full max-w-sm flex items-center justify-center cursor-pointer group">
-                    <video id="promoVideo" src="https://res.cloudinary.com/dm9mnc97u/video/upload/v1774997487/WhatsAppVideo2026-03-15at21.39.40-ezgif.com-gif-maker_zogjqv.webm" autoplay loop muted playsinline class="w-full h-full object-cover"></video>
+                <!-- Clicar no video liga/desliga o som, mas o oncontextmenu bloqueia clique direito -->
+                <div onclick="toggleVideoMute()" oncontextmenu="return false;" class="relative z-10 rounded-[2.5rem] overflow-hidden border border-ink-700 shadow-[0_0_50px_rgba(0,208,255,0.2)] bg-ink-900 aspect-[4/5] w-full max-w-sm flex items-center justify-center cursor-pointer group">
+                    
+                    <!-- Camada Invisível de Proteção (impede hold-to-save em mobile) -->
+                    <div class="absolute inset-0 z-20 pointer-events-auto" oncontextmenu="return false;"></div>
+
+                    <video id="promoVideo" src="https://res.cloudinary.com/dm9mnc97u/video/upload/v1774997487/WhatsAppVideo2026-03-15at21.39.40-ezgif.com-gif-maker_zogjqv.webm" autoplay loop muted playsinline class="w-full h-full object-cover pointer-events-none select-none"></video>
                     
                     <!-- Indicador de som -->
-                    <div class="absolute bottom-4 right-4 bg-ink-950/70 backdrop-blur-sm rounded-full w-10 h-10 flex items-center justify-center border border-ink-700 text-white transition-all group-hover:scale-110 group-hover:bg-tech-cyan group-hover:text-ink-950">
+                    <div class="absolute bottom-4 right-4 bg-ink-950/70 backdrop-blur-sm rounded-full w-10 h-10 flex items-center justify-center border border-ink-700 text-white transition-all group-hover:scale-110 group-hover:bg-tech-cyan group-hover:text-ink-950 z-30 pointer-events-none">
                         <i id="muteIcon" class="ph-fill ph-speaker-slash text-xl"></i>
                     </div>
                 </div>
@@ -495,7 +511,7 @@
     </div>
 
     <!-- Dor & Solução (3D Flip Cards Coloridos & Click) | Texture: bg-grid -->
-    <!-- GRID OTIMIZADO: 4 Cards Visíveis (Sem rolagem horizontal) -->
+    <!-- GRID OTIMIZADO: 3 Cards Fixos -->
     <section class="py-24 bg-ink-900 bg-grid relative border-b border-ink-800">
         <div class="absolute inset-0 bg-ink-900/80 pointer-events-none"></div>
 
@@ -505,8 +521,8 @@
                 <p class="text-gray-400 font-space text-sm max-w-2xl mx-auto">Elevamos o padrão do mercado resolvendo as maiores dores. <span class="text-tech-cyan font-bold">(Toque nos cards para virar)</span></p>
             </div>
 
-            <!-- Grelha Fixa 100% Visível (1 col mobile, 2 cols tablet, 4 cols desktop) -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pb-8">
+            <!-- Grelha Fixa 100% Visível (1 col mobile, 3 cols desktop) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pb-8">
                 
                 <!-- Flip Card 1 -->
                 <div class="flip-card h-[400px] reveal delay-100" onclick="toggleFlip(event, this)">
@@ -525,8 +541,8 @@
                             <div class="w-16 h-16 bg-tech-cyan/10 rounded-2xl flex items-center justify-center mb-6 border border-tech-cyan/30 shadow-[0_0_15px_rgba(0,208,255,0.3)] p-2 relative z-10">
                                 <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774996681/Captura_de_tela_2026-03-31_193605_zhj8jy.png" class="w-full h-full object-contain drop-shadow-[0_0_8px_rgba(0,208,255,0.5)]" alt="Logo">
                             </div>
-                            <h3 class="font-bebas text-3xl text-tech-cyan mb-4 relative z-10">Atelier Delivery</h3>
-                            <p class="text-white text-sm leading-relaxed mb-8 relative z-10">Levamos toda a iluminação, maquinário silencioso e química avançada para a sua garagem. Sua única tarefa é nos entregar a chave.</p>
+                            <h3 class="font-bebas text-3xl text-tech-cyan mb-4 relative z-10">Atelier Delivery PRIME</h3>
+                            <p class="text-white text-sm leading-relaxed mb-8 relative z-10">O <strong class="text-tech-cyan">Padrão PRIME</strong> leva toda a iluminação, maquinário silencioso e química avançada para a sua garagem. Sua única tarefa é nos entregar a chave.</p>
                             <button onclick="openWAGeneral(); event.stopPropagation();" class="animate-pulse-glow-cyan w-full bg-tech-cyan text-ink-950 py-3 rounded-full font-space font-bold tracking-widest text-xs hover:bg-blue-400 transition-colors relative z-10">
                                 SOLUÇÃO PRIME
                             </button>
@@ -551,8 +567,8 @@
                             <div class="w-16 h-16 bg-tech-cyan/10 rounded-2xl flex items-center justify-center mb-6 border border-tech-cyan/30 shadow-[0_0_15px_rgba(0,208,255,0.3)] p-2 relative z-10">
                                 <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774996681/Captura_de_tela_2026-03-31_193605_zhj8jy.png" class="w-full h-full object-contain drop-shadow-[0_0_8px_rgba(0,208,255,0.5)]" alt="Logo">
                             </div>
-                            <h3 class="font-bebas text-3xl text-tech-cyan mb-4 relative z-10">Segurança Extrema</h3>
-                            <p class="text-white text-sm leading-relaxed mb-8 relative z-10">Técnicos certificados. Utilizamos medição eletrónica de espessura de verniz, técnicas de 2 baldes e toalhas de microfibra premium.</p>
+                            <h3 class="font-bebas text-3xl text-tech-cyan mb-4 relative z-10">Segurança PRIME</h3>
+                            <p class="text-white text-sm leading-relaxed mb-8 relative z-10">Técnicos certificados. O <strong class="text-tech-cyan">Padrão PRIME</strong> utiliza medição eletrônica de espessura de verniz, técnicas de 2 baldes e toalhas de microfibra exclusivas.</p>
                             <button onclick="openWAGeneral(); event.stopPropagation();" class="animate-pulse-glow-cyan w-full bg-tech-cyan text-ink-950 py-3 rounded-full font-space font-bold tracking-widest text-xs hover:bg-blue-400 transition-colors relative z-10">
                                 SOLUÇÃO PRIME
                             </button>
@@ -577,34 +593,8 @@
                             <div class="w-16 h-16 bg-tech-cyan/10 rounded-2xl flex items-center justify-center mb-6 border border-tech-cyan/30 shadow-[0_0_15px_rgba(0,208,255,0.3)] p-2 relative z-10">
                                 <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774996681/Captura_de_tela_2026-03-31_193605_zhj8jy.png" class="w-full h-full object-contain drop-shadow-[0_0_8px_rgba(0,208,255,0.5)]" alt="Logo">
                             </div>
-                            <h3 class="font-bebas text-3xl text-tech-cyan mb-4 relative z-10">Preservação Definitiva</h3>
-                            <p class="text-white text-sm leading-relaxed mb-8 relative z-10">Aplicação de selantes e vitrificadores 9H reais, que criam um escudo cerâmico protegendo a pintura e garantindo brilho por anos.</p>
-                            <button onclick="openWAGeneral(); event.stopPropagation();" class="animate-pulse-glow-cyan w-full bg-tech-cyan text-ink-950 py-3 rounded-full font-space font-bold tracking-widest text-xs hover:bg-blue-400 transition-colors relative z-10">
-                                SOLUÇÃO PRIME
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- NOVO: Flip Card 4 -->
-                <div class="flip-card h-[400px] reveal delay-400" onclick="toggleFlip(event, this)">
-                    <div class="flip-card-inner">
-                        <div class="flip-card-front bg-gradient-to-br from-red-950/60 to-ink-950 border border-red-900/50 p-8 flex flex-col items-center justify-center text-center shadow-lg">
-                            <div class="w-16 h-16 bg-red-950/50 text-red-500 rounded-2xl flex items-center justify-center text-4xl mb-6 border border-red-900 shadow-inner">
-                                <i class="ph-thin ph-flask"></i>
-                            </div>
-                            <h3 class="font-bebas text-3xl text-red-200 mb-4">Química Agressiva?</h3>
-                            <p class="text-gray-400 text-sm leading-relaxed decoration-ink-600">Lavagens convencionais utilizam produtos altamente ácidos ou alcalinos que ressecam borrachas e mancham o verniz do carro com o tempo.</p>
-                            <div class="mt-auto text-red-400 text-xs font-space tracking-widest animate-pulse flex items-center gap-2">
-                                <i class="ph-bold ph-hand-tap text-lg"></i> TOCAR PARA SOLUÇÃO
-                            </div>
-                        </div>
-                        <div class="flip-card-back bg-ink-800 border-2 border-tech-cyan p-8 flex flex-col items-center justify-center text-center shadow-[0_0_30px_rgba(0,208,255,0.2)] overflow-hidden">
-                            <div class="w-16 h-16 bg-tech-cyan/10 rounded-2xl flex items-center justify-center mb-6 border border-tech-cyan/30 shadow-[0_0_15px_rgba(0,208,255,0.3)] p-2 relative z-10">
-                                <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774996681/Captura_de_tela_2026-03-31_193605_zhj8jy.png" class="w-full h-full object-contain drop-shadow-[0_0_8px_rgba(0,208,255,0.5)]" alt="Logo">
-                            </div>
-                            <h3 class="font-bebas text-3xl text-tech-cyan mb-4 relative z-10">Química Balanceada</h3>
-                            <p class="text-white text-sm leading-relaxed mb-8 relative z-10">Utilizamos estritamente produtos Vonixx de pH neutro e balanceado, garantindo uma limpeza profunda e totalmente segura para todos os materiais.</p>
+                            <h3 class="font-bebas text-3xl text-tech-cyan mb-4 relative z-10">Preservação PRIME</h3>
+                            <p class="text-white text-sm leading-relaxed mb-8 relative z-10">O <strong class="text-tech-cyan">Padrão PRIME</strong> aplica selantes e vitrificadores 9H reais, criando um escudo cerâmico que protege a pintura e garante brilho por anos.</p>
                             <button onclick="openWAGeneral(); event.stopPropagation();" class="animate-pulse-glow-cyan w-full bg-tech-cyan text-ink-950 py-3 rounded-full font-space font-bold tracking-widest text-xs hover:bg-blue-400 transition-colors relative z-10">
                                 SOLUÇÃO PRIME
                             </button>
@@ -641,7 +631,7 @@
     </div>
 
     <!-- Tier Packages Section (Protocolos) | Texture: bg-carbon -->
-    <!-- GRID OTIMIZADO: 4 Cards Visíveis (Sem rolagem horizontal) -->
+    <!-- GRID OTIMIZADO: 3 Protocolos -->
     <section id="protocolos" class="pt-20 bg-ink-950 bg-carbon relative">
         <div class="max-w-7xl mx-auto px-6">
             <div class="mb-12 text-center reveal">
@@ -649,8 +639,8 @@
                 <p class="text-gray-400 font-space text-sm">Adicione o nível de intervenção adequado ao veículo.</p>
             </div>
 
-            <!-- Grelha Fixa 100% Visível (1 col mobile, 2 cols tablet, 4 cols desktop) -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pb-8">
+            <!-- Grelha Fixa 100% Visível (1 col mobile, 3 cols desktop) -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 pb-8">
                 
                 <!-- Prata -->
                 <div id="tier-prata" class="tier-card reveal delay-100 bg-ink-900 border border-ink-700 rounded-3xl p-8 flex flex-col transition-all duration-300 relative overflow-hidden group">
@@ -706,25 +696,6 @@
                     </ul>
                     <button onclick="toggleTier('Protocolo Diamante', 'tier-diamante')" class="tier-btn w-full bg-ink-950 hover:bg-ink-800 text-white border border-tier-diamond/50 py-4 rounded-full font-space text-xs tracking-widest font-bold transition-colors">
                         ADICIONAR AO ORÇAMENTO
-                    </button>
-                </div>
-
-                <!-- NOVO: Customizável / Logo -->
-                <div id="tier-custom" class="tier-card reveal delay-400 bg-ink-900 border border-ink-700 rounded-3xl p-8 flex flex-col transition-all duration-300 relative overflow-hidden group">
-                    <div class="absolute top-0 right-0 w-32 h-32 bg-tech-cyan/10 rounded-full blur-3xl group-hover:bg-tech-cyan/20 transition-all pointer-events-none"></div>
-                    <div class="text-tech-cyan font-space text-xs font-bold tracking-widest mb-4 flex items-center gap-2">
-                        <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774996681/Captura_de_tela_2026-03-31_193605_zhj8jy.png" class="h-4 w-4 object-contain brightness-200" alt="Logo"> PROTOCOLO CUSTOM
-                    </div>
-                    <h3 class="font-bebas text-4xl mb-2 text-white pointer-events-none">Projeto Sob Medida</h3>
-                    <p class="text-gray-400 text-sm h-12 mb-8 border-b border-ink-800 pb-4 pointer-events-none">Configuração 100% personalizada focada nas necessidades do seu ativo.</p>
-                    <ul class="space-y-4 font-space text-sm text-gray-300 mb-10 flex-grow pointer-events-none">
-                        <li class="flex items-start gap-3"><i class="ph-bold ph-check text-tech-cyan mt-0.5"></i> Avaliação Técnica Detalhada</li>
-                        <li class="flex items-start gap-3"><i class="ph-bold ph-check text-tech-cyan mt-0.5"></i> Escolha de Serviços a la Carte</li>
-                        <li class="flex items-start gap-3"><i class="ph-bold ph-check text-tech-cyan mt-0.5"></i> Foco em Áreas Críticas</li>
-                        <li class="flex items-start gap-3"><i class="ph-bold ph-check text-tech-cyan mt-0.5"></i> Orçamento Flexível</li>
-                    </ul>
-                    <button onclick="toggleTier('Protocolo Custom', 'tier-custom')" class="tier-btn w-full bg-ink-950 hover:bg-ink-800 text-white border border-tech-cyan/50 py-4 rounded-full font-space text-xs tracking-widest font-bold transition-colors shadow-[0_0_15px_rgba(0,208,255,0.15)]">
-                        MONTAR PROJETO
                     </button>
                 </div>
 
@@ -920,6 +891,9 @@
         <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
             <!-- Map Info -->
             <div class="reveal">
+                <!-- LOGO ADICIONADA AQUI -->
+                <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774999103/PRIME_Wash_RJ_-_Mockup_130326_3_1_glfdj2.png" class="h-10 md:h-12 object-contain mb-6 opacity-90 drop-shadow-[0_0_15px_rgba(0,208,255,0.2)]" alt="Prime Wash">
+                
                 <div class="inline-flex items-center gap-2 text-tech-cyan font-space text-xs tracking-widest font-bold mb-4 uppercase">
                     <span class="w-2 h-2 rounded-full bg-tech-cyan animate-pulse"></span>
                     Cobertura Ativa
@@ -975,7 +949,10 @@
             <div class="w-[800px] h-[400px] bg-wapp rounded-[100%] blur-[150px] opacity-[0.08]"></div>
         </div>
         
-        <div class="max-w-3xl mx-auto px-6 relative z-10 reveal">
+        <div class="max-w-3xl mx-auto px-6 relative z-10 reveal flex flex-col items-center">
+            <!-- LOGO ADICIONADA AQUI -->
+            <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774999103/PRIME_Wash_RJ_-_Mockup_130326_3_1_glfdj2.png" class="h-14 md:h-20 object-contain mb-8 opacity-90 drop-shadow-[0_0_20px_rgba(0,208,255,0.3)]" alt="Prime Wash">
+            
             <h2 class="font-bebas text-5xl md:text-7xl mb-6 text-white drop-shadow-lg">SUA GARAGEM MERECE O <span class="text-transparent bg-clip-text bg-gradient-to-r from-tech-cyan to-blue-400 animate-text-glow">PADRÃO PRIME WASH RJ.</span></h2>
             <p class="text-gray-400 font-space text-sm mb-12 max-w-xl mx-auto">
                 Garanta a integridade e a valorização do seu investimento. Vagas limitadas por semana devido à alta exigência dos nossos protocolos.
@@ -1045,17 +1022,6 @@
         <a href="javascript:void(0)" onclick="openWAGeneral()" class="animate-pulse-glow-green bg-wapp text-white w-12 h-12 rounded-full flex items-center justify-center text-2xl hover:scale-110 transition-transform">
             <i class="ph-fill ph-whatsapp"></i>
         </a>
-    </div>
-
-    <!-- Floating Addon Cart (Center Bottom) -->
-    <div id="addonBar" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-ink-950/95 backdrop-blur-md border border-tech-cyan/50 shadow-[0_0_40px_rgba(0,208,255,0.4)] rounded-full px-6 py-3 flex items-center gap-6 w-max max-w-[85vw]">
-        <div class="text-xs font-space tracking-widest flex items-center gap-2 text-gray-300">
-            <i class="ph-bold ph-shopping-cart text-tech-cyan text-lg"></i>
-            <span id="cartDesc" class="text-white font-bold text-xs">0 Itens</span>
-        </div>
-        <button onclick="handleUpsellSubmit()" class="animate-pulse-glow-cyan bg-tech-cyan hover:bg-blue-400 text-ink-950 px-5 py-2.5 rounded-full font-space font-bold text-xs tracking-widest transition-colors flex items-center gap-2 whitespace-nowrap">
-            SOLICITAR <i class="ph-bold ph-arrow-right"></i>
-        </button>
     </div>
 
     <!-- JavaScript Logic -->
