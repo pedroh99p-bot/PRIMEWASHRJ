@@ -495,22 +495,22 @@
     </div>
 
     <!-- Dor & Solução (3D Flip Cards Coloridos & Click) | Texture: bg-grid -->
-    <!-- MOBILE OTIMIZADO: Rolagem Horizontal Side-by-Side (flex overflow-x-auto) -->
+    <!-- GRID OTIMIZADO: 4 Cards Visíveis (Sem rolagem horizontal) -->
     <section class="py-24 bg-ink-900 bg-grid relative border-b border-ink-800">
         <div class="absolute inset-0 bg-ink-900/80 pointer-events-none"></div>
 
         <div class="max-w-7xl mx-auto relative z-10 px-6">
             <div class="text-center mb-16 reveal">
                 <h2 class="font-bebas text-4xl md:text-6xl mb-4 text-white">POR QUE ESCOLHER A <span class="text-transparent bg-clip-text bg-gradient-to-r from-tech-cyan to-blue-400 animate-text-glow">ENGENHARIA ESTÉTICA?</span></h2>
-                <p class="text-gray-400 font-space text-sm max-w-2xl mx-auto">Elevamos o padrão do mercado resolvendo as 3 maiores dores. <span class="text-tech-cyan font-bold">(Toque nos cards para virar)</span></p>
+                <p class="text-gray-400 font-space text-sm max-w-2xl mx-auto">Elevamos o padrão do mercado resolvendo as maiores dores. <span class="text-tech-cyan font-bold">(Toque nos cards para virar)</span></p>
             </div>
 
-            <!-- Rolagem Horizontal no Mobile, Grid no Desktop -->
-            <div class="flex overflow-x-auto md:grid md:grid-cols-3 gap-6 pb-8 snap-x snap-mandatory hide-scrollbar -mx-6 px-6 md:mx-0 md:px-0">
+            <!-- Grelha Fixa 100% Visível (1 col mobile, 2 cols tablet, 4 cols desktop) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pb-8">
+                
                 <!-- Flip Card 1 -->
-                <div class="flip-card min-w-[85vw] sm:min-w-[320px] md:min-w-0 h-[400px] reveal delay-100 snap-center shrink-0" onclick="toggleFlip(event, this)">
+                <div class="flip-card h-[400px] reveal delay-100" onclick="toggleFlip(event, this)">
                     <div class="flip-card-inner">
-                        <!-- Front (Dor) - Retornou para o Ícone original Vermelho -->
                         <div class="flip-card-front bg-gradient-to-br from-red-950/60 to-ink-950 border border-red-900/50 p-8 flex flex-col items-center justify-center text-center shadow-lg">
                             <div class="w-16 h-16 bg-red-950/50 text-red-500 rounded-2xl flex items-center justify-center text-4xl mb-6 border border-red-900 shadow-inner">
                                 <i class="ph-thin ph-clock-countdown"></i>
@@ -521,13 +521,10 @@
                                 <i class="ph-bold ph-hand-tap text-lg"></i> TOCAR PARA SOLUÇÃO
                             </div>
                         </div>
-                        <!-- Back (Solução) - Agora com a logo dentro da moldurinha e texto abaixo -->
                         <div class="flip-card-back bg-ink-800 border-2 border-tech-cyan p-8 flex flex-col items-center justify-center text-center shadow-[0_0_30px_rgba(0,208,255,0.2)] overflow-hidden">
-                            <!-- Moldura da Logo -->
                             <div class="w-16 h-16 bg-tech-cyan/10 rounded-2xl flex items-center justify-center mb-6 border border-tech-cyan/30 shadow-[0_0_15px_rgba(0,208,255,0.3)] p-2 relative z-10">
                                 <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774996681/Captura_de_tela_2026-03-31_193605_zhj8jy.png" class="w-full h-full object-contain drop-shadow-[0_0_8px_rgba(0,208,255,0.5)]" alt="Logo">
                             </div>
-                            
                             <h3 class="font-bebas text-3xl text-tech-cyan mb-4 relative z-10">Atelier Delivery</h3>
                             <p class="text-white text-sm leading-relaxed mb-8 relative z-10">Levamos toda a iluminação, maquinário silencioso e química avançada para a sua garagem. Sua única tarefa é nos entregar a chave.</p>
                             <button onclick="openWAGeneral(); event.stopPropagation();" class="animate-pulse-glow-cyan w-full bg-tech-cyan text-ink-950 py-3 rounded-full font-space font-bold tracking-widest text-xs hover:bg-blue-400 transition-colors relative z-10">
@@ -538,7 +535,7 @@
                 </div>
 
                 <!-- Flip Card 2 -->
-                <div class="flip-card min-w-[85vw] sm:min-w-[320px] md:min-w-0 h-[400px] reveal delay-200 snap-center shrink-0" onclick="toggleFlip(event, this)">
+                <div class="flip-card h-[400px] reveal delay-200" onclick="toggleFlip(event, this)">
                     <div class="flip-card-inner">
                         <div class="flip-card-front bg-gradient-to-br from-red-950/60 to-ink-950 border border-red-900/50 p-8 flex flex-col items-center justify-center text-center shadow-lg">
                             <div class="w-16 h-16 bg-red-950/50 text-red-500 rounded-2xl flex items-center justify-center text-4xl mb-6 border border-red-900 shadow-inner">
@@ -564,7 +561,7 @@
                 </div>
 
                 <!-- Flip Card 3 -->
-                <div class="flip-card min-w-[85vw] sm:min-w-[320px] md:min-w-0 h-[400px] reveal delay-300 snap-center shrink-0" onclick="toggleFlip(event, this)">
+                <div class="flip-card h-[400px] reveal delay-300" onclick="toggleFlip(event, this)">
                     <div class="flip-card-inner">
                         <div class="flip-card-front bg-gradient-to-br from-red-950/60 to-ink-950 border border-red-900/50 p-8 flex flex-col items-center justify-center text-center shadow-lg">
                             <div class="w-16 h-16 bg-red-950/50 text-red-500 rounded-2xl flex items-center justify-center text-4xl mb-6 border border-red-900 shadow-inner">
@@ -588,6 +585,33 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- NOVO: Flip Card 4 -->
+                <div class="flip-card h-[400px] reveal delay-400" onclick="toggleFlip(event, this)">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front bg-gradient-to-br from-red-950/60 to-ink-950 border border-red-900/50 p-8 flex flex-col items-center justify-center text-center shadow-lg">
+                            <div class="w-16 h-16 bg-red-950/50 text-red-500 rounded-2xl flex items-center justify-center text-4xl mb-6 border border-red-900 shadow-inner">
+                                <i class="ph-thin ph-flask"></i>
+                            </div>
+                            <h3 class="font-bebas text-3xl text-red-200 mb-4">Química Agressiva?</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed decoration-ink-600">Lavagens convencionais utilizam produtos altamente ácidos ou alcalinos que ressecam borrachas e mancham o verniz do carro com o tempo.</p>
+                            <div class="mt-auto text-red-400 text-xs font-space tracking-widest animate-pulse flex items-center gap-2">
+                                <i class="ph-bold ph-hand-tap text-lg"></i> TOCAR PARA SOLUÇÃO
+                            </div>
+                        </div>
+                        <div class="flip-card-back bg-ink-800 border-2 border-tech-cyan p-8 flex flex-col items-center justify-center text-center shadow-[0_0_30px_rgba(0,208,255,0.2)] overflow-hidden">
+                            <div class="w-16 h-16 bg-tech-cyan/10 rounded-2xl flex items-center justify-center mb-6 border border-tech-cyan/30 shadow-[0_0_15px_rgba(0,208,255,0.3)] p-2 relative z-10">
+                                <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774996681/Captura_de_tela_2026-03-31_193605_zhj8jy.png" class="w-full h-full object-contain drop-shadow-[0_0_8px_rgba(0,208,255,0.5)]" alt="Logo">
+                            </div>
+                            <h3 class="font-bebas text-3xl text-tech-cyan mb-4 relative z-10">Química Balanceada</h3>
+                            <p class="text-white text-sm leading-relaxed mb-8 relative z-10">Utilizamos estritamente produtos Vonixx de pH neutro e balanceado, garantindo uma limpeza profunda e totalmente segura para todos os materiais.</p>
+                            <button onclick="openWAGeneral(); event.stopPropagation();" class="animate-pulse-glow-cyan w-full bg-tech-cyan text-ink-950 py-3 rounded-full font-space font-bold tracking-widest text-xs hover:bg-blue-400 transition-colors relative z-10">
+                                SOLUÇÃO PRIME
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </div>
     </section>
@@ -617,7 +641,7 @@
     </div>
 
     <!-- Tier Packages Section (Protocolos) | Texture: bg-carbon -->
-    <!-- MOBILE OTIMIZADO: Rolagem Horizontal Side-by-Side (flex overflow-x-auto) -->
+    <!-- GRID OTIMIZADO: 4 Cards Visíveis (Sem rolagem horizontal) -->
     <section id="protocolos" class="pt-20 bg-ink-950 bg-carbon relative">
         <div class="max-w-7xl mx-auto px-6">
             <div class="mb-12 text-center reveal">
@@ -625,10 +649,11 @@
                 <p class="text-gray-400 font-space text-sm">Adicione o nível de intervenção adequado ao veículo.</p>
             </div>
 
-            <!-- Rolagem Horizontal no Mobile, Grid no Desktop -->
-            <div class="flex overflow-x-auto lg:grid lg:grid-cols-3 gap-6 pb-8 snap-x snap-mandatory hide-scrollbar -mx-6 px-6 lg:mx-0 lg:px-0">
+            <!-- Grelha Fixa 100% Visível (1 col mobile, 2 cols tablet, 4 cols desktop) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pb-8">
+                
                 <!-- Prata -->
-                <div id="tier-prata" class="tier-card min-w-[85vw] sm:min-w-[360px] lg:min-w-0 snap-center shrink-0 reveal delay-100 bg-ink-900 border border-ink-700 rounded-3xl p-8 flex flex-col transition-all duration-300 relative overflow-hidden group">
+                <div id="tier-prata" class="tier-card reveal delay-100 bg-ink-900 border border-ink-700 rounded-3xl p-8 flex flex-col transition-all duration-300 relative overflow-hidden group">
                     <div class="absolute top-0 right-0 w-32 h-32 bg-tier-silver/10 rounded-full blur-3xl group-hover:bg-tier-silver/20 transition-all pointer-events-none"></div>
                     <div class="text-tier-silver font-space text-xs font-bold tracking-widest mb-4 flex items-center gap-2">
                         <i class="ph-fill ph-medal text-lg"></i> PROTOCOLO PRATA
@@ -647,7 +672,7 @@
                 </div>
 
                 <!-- Ouro -->
-                <div id="tier-ouro" class="tier-card min-w-[85vw] sm:min-w-[360px] lg:min-w-0 snap-center shrink-0 reveal delay-200 bg-ink-900 border border-ink-700 rounded-3xl p-8 flex flex-col transition-all duration-300 relative overflow-hidden group">
+                <div id="tier-ouro" class="tier-card reveal delay-200 bg-ink-900 border border-ink-700 rounded-3xl p-8 flex flex-col transition-all duration-300 relative overflow-hidden group">
                     <div class="absolute top-0 right-0 w-32 h-32 bg-tier-gold/10 rounded-full blur-3xl group-hover:bg-tier-gold/20 transition-all pointer-events-none"></div>
                     <div class="text-tier-gold font-space text-xs font-bold tracking-widest mb-4 flex items-center gap-2">
                         <i class="ph-fill ph-medal text-lg"></i> PROTOCOLO OURO
@@ -666,7 +691,7 @@
                 </div>
 
                 <!-- Diamante -->
-                <div id="tier-diamante" class="tier-card min-w-[85vw] sm:min-w-[360px] lg:min-w-0 snap-center shrink-0 reveal delay-300 bg-ink-900 border border-ink-700 rounded-3xl p-8 flex flex-col transition-all duration-300 relative overflow-hidden group">
+                <div id="tier-diamante" class="tier-card reveal delay-300 bg-ink-900 border border-ink-700 rounded-3xl p-8 flex flex-col transition-all duration-300 relative overflow-hidden group">
                     <div class="absolute top-0 right-0 w-32 h-32 bg-tier-diamond/10 rounded-full blur-3xl group-hover:bg-tier-diamond/20 transition-all pointer-events-none"></div>
                     <div class="text-tier-diamond font-space text-xs font-bold tracking-widest mb-4 flex items-center gap-2">
                         <i class="ph-fill ph-sketch-logo text-lg"></i> PROTOCOLO DIAMANTE
@@ -683,6 +708,26 @@
                         ADICIONAR AO ORÇAMENTO
                     </button>
                 </div>
+
+                <!-- NOVO: Customizável / Logo -->
+                <div id="tier-custom" class="tier-card reveal delay-400 bg-ink-900 border border-ink-700 rounded-3xl p-8 flex flex-col transition-all duration-300 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-tech-cyan/10 rounded-full blur-3xl group-hover:bg-tech-cyan/20 transition-all pointer-events-none"></div>
+                    <div class="text-tech-cyan font-space text-xs font-bold tracking-widest mb-4 flex items-center gap-2">
+                        <img src="https://res.cloudinary.com/dm9mnc97u/image/upload/v1774996681/Captura_de_tela_2026-03-31_193605_zhj8jy.png" class="h-4 w-4 object-contain brightness-200" alt="Logo"> PROTOCOLO CUSTOM
+                    </div>
+                    <h3 class="font-bebas text-4xl mb-2 text-white pointer-events-none">Projeto Sob Medida</h3>
+                    <p class="text-gray-400 text-sm h-12 mb-8 border-b border-ink-800 pb-4 pointer-events-none">Configuração 100% personalizada focada nas necessidades do seu ativo.</p>
+                    <ul class="space-y-4 font-space text-sm text-gray-300 mb-10 flex-grow pointer-events-none">
+                        <li class="flex items-start gap-3"><i class="ph-bold ph-check text-tech-cyan mt-0.5"></i> Avaliação Técnica Detalhada</li>
+                        <li class="flex items-start gap-3"><i class="ph-bold ph-check text-tech-cyan mt-0.5"></i> Escolha de Serviços a la Carte</li>
+                        <li class="flex items-start gap-3"><i class="ph-bold ph-check text-tech-cyan mt-0.5"></i> Foco em Áreas Críticas</li>
+                        <li class="flex items-start gap-3"><i class="ph-bold ph-check text-tech-cyan mt-0.5"></i> Orçamento Flexível</li>
+                    </ul>
+                    <button onclick="toggleTier('Protocolo Custom', 'tier-custom')" class="tier-btn w-full bg-ink-950 hover:bg-ink-800 text-white border border-tech-cyan/50 py-4 rounded-full font-space text-xs tracking-widest font-bold transition-colors shadow-[0_0_15px_rgba(0,208,255,0.15)]">
+                        MONTAR PROJETO
+                    </button>
+                </div>
+
             </div>
         </div>
     </section>
